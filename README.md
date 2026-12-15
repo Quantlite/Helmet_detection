@@ -100,3 +100,4 @@ python3 scripts/part5/run_alerts.py --weights part4/models/fix960_trt_fp16.engin
 - **Video clips:** [intel-iot-devkit/sample-videos](https://github.com/intel-iot-devkit/sample-videos), **CC BY 4.0**. Cut, resized, joined, and annotated with boxes.
 - **Ultralytics YOLO11** is **AGPL-3.0**. Using it in a closed commercial product needs a paid Ultralytics licence or a different detector.
 - **AI assistance:** built with the help of an AI coding assistant (Claude Code).
+# Helmet_detection
