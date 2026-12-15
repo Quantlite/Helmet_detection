@@ -1,0 +1,23 @@
+{
+  "model": "base640",
+  "variant": "trt_fp16",
+  "file": "part4/models/base640_trt_fp16.engine",
+  "runs_on": "GPU",
+  "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "imgsz": 640,
+  "conf": 0.18,
+  "size_mb": 7.629791,
+  "lat_p50_ms": 0.9770525002750219,
+  "lat_p90_ms": 1.1325507999572437,
+  "e2e_p50_ms": 2.553714998612122,
+  "fps": 167.39114608045145,
+  "map50": 0.7688204086856787,
+  "map50_95": 0.5397878817103781,
+  "nh_ap50": 0.672998903418787,
+  "nh_ap50_95": 0.4221863351465364,
+  "nh_precision": 0.6078431372549019,
+  "nh_recall": 0.6666666666666666,
+  "tp": 186,
+  "fp": 120,
+  "fn": 93
+}

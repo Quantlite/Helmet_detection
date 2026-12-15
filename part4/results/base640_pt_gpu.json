@@ -1,0 +1,23 @@
+{
+  "model": "base640",
+  "variant": "pt_gpu",
+  "file": "runs/baseline_y11n_640/weights/best.pt",
+  "runs_on": "GPU",
+  "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "imgsz": 640,
+  "conf": 0.18,
+  "size_mb": 5.452698,
+  "lat_p50_ms": 3.1402050008182414,
+  "lat_p90_ms": 3.2856038997124415,
+  "e2e_p50_ms": 4.712728998129023,
+  "fps": 121.63728031422416,
+  "map50": 0.7693440376902039,
+  "map50_95": 0.5414901840038407,
+  "nh_ap50": 0.672798062014969,
+  "nh_ap50_95": 0.42519054866831646,
+  "nh_precision": 0.6045751633986928,
+  "nh_recall": 0.6630824372759857,
+  "tp": 185,
+  "fp": 121,
+  "fn": 94
+}

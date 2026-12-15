@@ -1,0 +1,15 @@
+{
+  "video": "part5/gate_demo.mp4",
+  "weights": "part4/models/fix960_trt_fp16.engine",
+  "imgsz": 960,
+  "conf": 0.1,
+  "frames": 708,
+  "video_fps": 12.0,
+  "seconds": 59.0,
+  "alerts": 9,
+  "people_tracked": 11,
+  "naive_alert_per_frame": 217,
+  "naive_alert_per_track": 13,
+  "ms_per_frame_median": 7.4,
+  "fps_possible": 133.0
+}

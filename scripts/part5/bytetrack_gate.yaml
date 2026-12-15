@@ -1,0 +1,9 @@
+# ByteTrack settings for the gate (12 frames per second).
+# Heads are tracked, whatever their class, so helmet <-> no_helmet flicker does not break a track.
+tracker_type: bytetrack
+track_high_thresh: 0.25   # boxes matched to tracks first
+track_low_thresh: 0.10    # weaker boxes may still continue an existing track
+new_track_thresh: 0.30    # a new person needs a reasonably confident head
+track_buffer: 24          # keep a lost track for 24 frames = 2 s
+match_thresh: 0.8
+fuse_score: True

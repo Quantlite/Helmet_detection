@@ -1,0 +1,23 @@
+{
+  "model": "base640",
+  "variant": "trt_int8",
+  "file": "part4/models/base640_trt_int8.engine",
+  "runs_on": "GPU",
+  "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "imgsz": 640,
+  "conf": 0.18,
+  "size_mb": 4.5433,
+  "lat_p50_ms": 0.8968635002020164,
+  "lat_p90_ms": 0.9114058990235208,
+  "e2e_p50_ms": 2.4139774996001506,
+  "fps": 170.1766789604207,
+  "map50": 0.7616149623478197,
+  "map50_95": 0.5315658235385773,
+  "nh_ap50": 0.6612065664532962,
+  "nh_ap50_95": 0.4130898593260051,
+  "nh_precision": 0.6174496644295302,
+  "nh_recall": 0.6594982078853047,
+  "tp": 184,
+  "fp": 114,
+  "fn": 95
+}

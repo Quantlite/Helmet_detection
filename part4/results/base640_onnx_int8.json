@@ -1,0 +1,23 @@
+{
+  "model": "base640",
+  "variant": "onnx_int8",
+  "file": "part4/models/base640_onnx_int8.onnx",
+  "runs_on": "CPU",
+  "hardware": "12th Gen Intel(R) Core(TM) i5-12450HX, 4 threads",
+  "imgsz": 640,
+  "conf": 0.18,
+  "size_mb": 3.064302,
+  "lat_p50_ms": 44.06163149974418,
+  "lat_p90_ms": 48.2120846998896,
+  "e2e_p50_ms": 45.97818050001479,
+  "fps": 16.771463365702555,
+  "map50": 0.7513932117603166,
+  "map50_95": 0.5205733889298164,
+  "nh_ap50": 0.6442201930838034,
+  "nh_ap50_95": 0.39918883531600324,
+  "nh_precision": 0.6227106227106227,
+  "nh_recall": 0.6093189964157706,
+  "tp": 170,
+  "fp": 103,
+  "fn": 109
+}

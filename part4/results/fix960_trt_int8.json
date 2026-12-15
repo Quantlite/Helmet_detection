@@ -1,0 +1,23 @@
+{
+  "model": "fix960",
+  "variant": "trt_int8",
+  "file": "part4/models/fix960_trt_int8.engine",
+  "runs_on": "GPU",
+  "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "imgsz": 960,
+  "conf": 0.1,
+  "size_mb": 5.601388,
+  "lat_p50_ms": 1.5212245002658165,
+  "lat_p90_ms": 1.5371040000900393,
+  "e2e_p50_ms": 4.322989000229427,
+  "fps": 125.78773920880982,
+  "map50": 0.7857208234532005,
+  "map50_95": 0.5499326746693802,
+  "nh_ap50": 0.6864769960360761,
+  "nh_ap50_95": 0.4320193061981815,
+  "nh_precision": 0.5279329608938548,
+  "nh_recall": 0.6774193548387096,
+  "tp": 189,
+  "fp": 169,
+  "fn": 90
+}

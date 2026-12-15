@@ -1,0 +1,147 @@
+kept,copies
+000250_jpg.rf.1cf6229ed9b874f1400b4afcc5ef43c1.jpg,train/000250:{0: 13} | valid/000421:{0: 10}
+PartA_01554_jpg.rf.49d44c999269c97f902ac1e8e7db7b37.jpg,valid/PartA_01554:{1: 4} | train/PartA_00007:{1: 3} | train/PartA_00406:{1: 3} | train/PartA_01516:{1: 3} | train/PartA_01879:{1: 3}
+PartA_00358_jpg.rf.7bdb1838d180a4f5e186947ee941f0ae.jpg,train/PartA_00358:{1: 6} | valid/PartA_01095:{1: 6} | valid/PartA_00001:{1: 5} | train/PartA_00009:{1: 5} | train/PartA_01365:{1: 5} | train/PartA_01408:{1: 5} | train/PartA_01927:{1: 5}
+PartA_01388_jpg.rf.9b88460b2b374d585fd6dc05cc20c684.jpg,test/PartA_01388:{1: 15} | train/PartA_00013:{1: 14} | train/PartA_00905:{1: 14} | train/PartA_00623:{1: 13} | train/PartA_00451:{1: 11} | valid/PartA_01382:{1: 11} | train/PartA_00229:{1: 10}
+PartA_00022_jpg.rf.85cba8bbd6ce1418691ef26d0b1883a2.jpg,train/PartA_00022:{1: 8} | train/PartA_00254:{1: 7} | valid/PartA_00392:{1: 7}
+PartA_00026_jpg.rf.295c21289d44ebdadbf4a88031a01901.jpg,train/PartA_00026:{1: 2} | train/PartA_00369:{1: 2} | train/PartA_00573:{1: 2} | train/PartA_00603:{1: 2} | train/PartA_00341:{1: 1} | valid/PartA_00503:{1: 1} | train/PartA_01271:{1: 1}
+PartA_00036_jpg.rf.ae188f65ed03a391102804f1425e87f9.jpg,train/PartA_00036:{1: 33} | train/PartA_00061:{1: 10} | train/PartA_00081:{1: 10} | train/PartA_00159:{1: 10} | valid/PartA_00664:{1: 10} | train/PartA_00735:{1: 10} | train/PartA_00805:{1: 10} | valid/PartA_00851:{1: 10} | train/PartA_01130:{1: 10} | train/PartA_01148:{1: 10} | train/PartA_01184:{1: 10} | train/PartA_01216:{1: 10} | train/PartA_01241:{1: 10} | valid/PartA_01254:{1: 10} | train/PartA_01477:{1: 10} | train/PartA_01814:{1: 10} | valid/PartA_00937:{1: 9} | train/PartA_00294:{1: 7} | train/PartA_00408:{1: 7} | test/PartA_00522:{1: 7} | valid/PartA_00987:{1: 7} | train/PartA_01416:{1: 7} | valid/PartA_00403:{1: 2}
+PartA_00041_jpg.rf.5a121d3c6b4aebc0d03c744927844655.jpg,train/PartA_00041:{1: 10} | train/PartA_00212:{1: 10} | train/PartA_01426:{1: 9} | train/PartA_00147:{1: 8} | train/PartA_01098:{1: 8}
+PartA_00018_jpg.rf.60ccf31b6f03ccb691cd9e9433f47e5e.jpg,test/PartA_00018:{1: 2} | train/PartA_00182:{1: 2} | train/PartA_00241:{1: 2} | train/PartA_00629:{1: 2} | train/PartA_00052:{1: 1} | test/PartA_00412:{1: 1} | train/PartA_00631:{1: 1} | train/PartA_00654:{1: 1} | train/PartA_00895:{1: 1}
+PartA_00335_jpg.rf.ebee756e9ece4964f58ee6d087203118.jpg,train/PartA_00335:{1: 10} | train/PartA_00450:{1: 2} | train/PartA_00457:{1: 2} | train/PartA_00486:{1: 2} | valid/PartA_00957:{1: 2} | test/PartA_00962:{1: 2} | train/PartA_01065:{1: 2} | valid/PartA_01175:{1: 2} | train/PartA_01868:{1: 2} | valid/PartA_00027:{1: 1} | train/PartA_00065:{1: 1} | valid/PartA_00095:{1: 1} | train/PartA_00140:{1: 1} | test/PartA_00171:{1: 1} | valid/PartA_00177:{1: 1} | train/PartA_00262:{1: 1} | valid/PartA_00290:{1: 1} | train/PartA_00325:{1: 1} | train/PartA_00328:{1: 1} | train/PartA_00402:{1: 1} | train/PartA_00512:{1: 1} | test/PartA_00529:{1: 1} | train/PartA_00532:{1: 1} | train/PartA_00611:{1: 1} | train/PartA_00614:{1: 1} | train/PartA_00616:{1: 1} | test/PartA_00673:{1: 1} | valid/PartA_00693:{1: 1} | valid/PartA_00766:{1: 1} | train/PartA_00817:{1: 1} | test/PartA_00819:{1: 1} | train/PartA_00832:{1: 1} | train/PartA_00874:{1: 1} | valid/PartA_00896:{1: 1} | valid/PartA_01057:{1: 1} | valid/PartA_01074:{1: 1} | train/PartA_01104:{1: 1} | train/PartA_01109:{1: 1} | train/PartA_01117:{1: 1} | train/PartA_01133:{1: 1} | train/PartA_01183:{1: 1} | train/PartA_01188:{1: 1} | train/PartA_01229:{1: 1} | train/PartA_01284:{1: 1} | test/PartA_01296:{1: 1} | valid/PartA_01298:{1: 1} | test/PartA_01304:{1: 1} | train/PartA_01313:{1: 1} | train/PartA_01404:{1: 1} | train/PartA_01422:{1: 1} | train/PartA_01452:{1: 1} | train/PartA_01464:{1: 1} | valid/PartA_01489:{1: 1}
+PartA_00070_jpg.rf.c8783774d9089bf1dd80d01060112e32.jpg,train/PartA_00070:{1: 4} | train/PartA_00475:{1: 4} | train/PartA_00696:{1: 2} | train/PartA_00961:{1: 2} | valid/PartA_01285:{1: 2} | train/PartA_01293:{1: 2}
+PartA_00727_jpg.rf.a36942f5123ac3d0a640fa7c9dd9875c.jpg,valid/PartA_00727:{1: 7} | train/PartA_00072:{1: 6}
+PartA_00418_jpg.rf.6372eff2eed9a5af54fe54db58da7735.jpg,valid/PartA_00418:{1: 8} | train/PartA_00702:{1: 8} | train/PartA_01575:{1: 8} | train/PartA_01725:{1: 8} | train/PartA_00845:{1: 7} | train/PartA_00077:{1: 3} | train/PartA_00224:{1: 2} | valid/PartA_01805:{1: 1}
+PartA_00090_jpg.rf.6212e6136eb274e9ae03c462c7bc2db0.jpg,train/PartA_00090:{1: 4} | train/PartA_01386:{1: 4} | valid/PartA_00502:{1: 2}
+PartA_00104_jpg.rf.6758fc068ea406df030946328605c80f.jpg,train/PartA_00104:{1: 7} | train/PartA_01071:{1: 6}
+PartA_00105_jpg.rf.b54918ad64a8995a5e8808ed6760f95c.jpg,train/PartA_00105:{1: 77} | train/PartA_00801:{1: 69}
+PartA_00582_jpg.rf.1b1c686c23ab12874cfb664f940834d7.jpg,valid/PartA_00582:{1: 7} | train/PartA_00287:{1: 6} | train/PartA_00388:{1: 6} | train/PartA_00585:{1: 6} | train/PartA_00709:{1: 6} | train/PartA_00758:{1: 6} | train/PartA_00907:{1: 6} | test/PartA_01198:{1: 6} | valid/PartA_01498:{1: 6} | train/PartA_00107:{1: 5} | train/PartA_00700:{1: 5} | train/PartA_01046:{1: 5}
+PartA_00116_jpg.rf.40c4e4a520d6b3d8150436fc4e8ad8e3.jpg,train/PartA_00116:{1: 2} | train/PartA_01584:{1: 1}
+PartA_00567_jpg.rf.826f80fa614cb7fcee2e34cff878cc11.jpg,train/PartA_00567:{1: 6} | train/PartA_00119:{1: 1}
+PartA_01760_jpg.rf.3b900ae93c6566f1658e96ac22044a5d.jpg,train/PartA_01760:{1: 77} | train/PartA_00127:{1: 73}
+PartA_01322_jpg.rf.02fc758d2b318667bb797294751fda77.jpg,valid/PartA_01322:{1: 11} | train/PartA_00789:{1: 9} | valid/PartA_01364:{1: 9} | test/PartA_01753:{1: 9} | train/PartA_00138:{1: 8} | train/PartA_00841:{1: 3} | train/PartA_00231:{1: 2} | test/PartA_00492:{1: 2} | train/PartA_00939:{1: 2} | train/PartA_00513:{1: 1} | train/PartA_01179:{1: 1}
+PartA_00454_jpg.rf.e6be77ec6dcfaec4b60ab0f1323d6602.jpg,train/PartA_00454:{1: 8} | train/PartA_01344:{1: 8} | train/PartA_00844:{1: 4} | train/PartA_00145:{1: 2}
+PartA_00648_jpg.rf.176315f7bb527f197f4fd4cd37f9b66c.jpg,train/PartA_00648:{1: 14} | train/PartA_00158:{1: 11}
+PartA_00925_jpg.rf.729ad6eee110980fef4f67da49d6354b.jpg,train/PartA_00925:{1: 2} | train/PartA_00173:{1: 1} | train/PartA_00461:{1: 1} | train/PartA_00484:{1: 1} | valid/PartA_00865:{1: 1} | train/PartA_00916:{1: 1} | test/PartA_00970:{1: 1} | train/PartA_00976:{1: 1} | train/PartA_01223:{1: 1} | train/PartA_01243:{1: 1} | train/PartA_01265:{1: 1} | test/PartA_01266:{1: 1}
+PartA_01021_jpg.rf.f41c0ec51a570ac743c37dda1529b718.jpg,test/PartA_01021:{1: 9} | train/PartA_00676:{1: 2} | train/PartA_00181:{1: 1} | test/PartA_00685:{1: 1}
+PartA_00189_jpg.rf.22089637cd1cb209ac70c4ba00ab7c3e.jpg,train/PartA_00189:{1: 6} | test/PartA_01723:{1: 4}
+PartA_00785_jpg.rf.51ea0323826cd2b9223b6f9e1fe501d5.jpg,train/PartA_00785:{1: 6} | valid/PartA_01411:{1: 6} | train/PartA_00191:{1: 1}
+PartA_01357_jpg.rf.410cd76270b9fab41dd1073453c1d1c5.jpg,train/PartA_01357:{1: 6} | train/PartA_00193:{1: 5} | train/PartA_01094:{1: 4}
+PartA_01750_jpg.rf.6e2aaa14a3709310777b8e675b1fa315.jpg,train/PartA_01750:{1: 83} | train/PartA_00195:{1: 74}
+PartA_00639_jpg.rf.0626aba1741e8f728d7f6982d72be3b1.jpg,test/PartA_00639:{1: 11} | train/PartA_00196:{1: 6} | train/PartA_01704:{1: 4}
+PartA_00023_jpg.rf.61e18d53ec906db6b2362c18b3fd9a40.jpg,valid/PartA_00023:{1: 4} | train/PartA_00215:{1: 4} | train/PartA_01279:{1: 4} | valid/PartA_00021:{1: 3} | valid/PartA_00267:{1: 3} | valid/PartA_00910:{1: 3} | train/PartA_00966:{1: 3} | valid/PartA_01126:{1: 3} | valid/PartA_00032:{1: 2} | valid/PartA_00331:{1: 2} | valid/PartA_00694:{1: 2} | train/PartA_00699:{1: 2} | train/PartA_00774:{1: 2} | train/PartA_00968:{1: 2} | train/PartA_01256:{1: 2} | train/PartA_00200:{1: 1}
+PartA_00202_jpg.rf.04cec382a0d0381356d99800392e89a9.jpg,train/PartA_00202:{1: 6} | train/PartA_00372:{1: 6} | train/PartA_01561:{1: 6} | valid/PartA_00243:{1: 5} | valid/PartA_01425:{1: 5}
+PartA_00223_jpg.rf.8efed8046a648dd24055a018befe7321.jpg,train/PartA_00223:{1: 2} | train/PartA_00986:{1: 2} | test/PartA_01027:{1: 1}
+PartA_01209_jpg.rf.21a813e2cf41c936cd2724e9ba5de291.jpg,test/PartA_01209:{1: 71} | test/PartA_01729:{1: 71} | train/PartA_00228:{1: 69}
+PartA_01189_jpg.rf.d0d4dbdcf9cb3a86e79e7b72de7edb3c.jpg,train/PartA_01189:{1: 3} | train/PartA_00230:{1: 2}
+PartA_00235_jpg.rf.651c6a0395ee078a67dd1eb80bedfd97.jpg,train/PartA_00235:{1: 84} | valid/PartA_00798:{1: 67}
+PartA_00247_jpg.rf.84d40a4cceb00c678a85b0b5a141304d.jpg,train/PartA_00247:{1: 3} | train/PartA_00740:{1: 2} | valid/PartA_00190:{1: 1} | train/PartA_01217:{1: 1} | train/PartA_01273:{1: 1} | train/PartA_01351:{1: 1}
+PartA_00368_jpg.rf.11fe8e8a001f2efacf50192a680d924e.jpg,test/PartA_00368:{1: 10} | train/PartA_00252:{1: 7}
+PartA_01767_jpg.rf.91059df1f1183eaf4c9bb395defa9d8d.jpg,train/PartA_01767:{1: 70} | test/PartA_01570:{1: 69} | train/PartA_00260:{1: 63} | train/PartA_00831:{1: 61}
+PartA_00261_jpg.rf.d30aa7b7d982a792bf4fb6b94f2fd717.jpg,train/PartA_00261:{1: 84} | train/PartA_01134:{1: 80}
+PartA_00161_jpg.rf.cea30433d271e7e769d51dc18df66154.jpg,test/PartA_00161:{1: 4} | train/PartA_00263:{1: 2} | train/PartA_00370:{1: 2} | train/PartA_00448:{1: 2} | valid/PartA_00946:{1: 2} | train/PartA_01446:{1: 1}
+PartA_00017_jpg.rf.293dc50e1677020bea81b0f0a21327d4.jpg,valid/PartA_00017:{1: 2} | train/PartA_01334:{1: 2} | test/PartA_00108:{1: 1} | valid/PartA_00154:{1: 1} | valid/PartA_00299:{1: 1} | train/PartA_00305:{1: 1} | train/PartA_00428:{1: 1} | train/PartA_00509:{1: 1} | train/PartA_00564:{1: 1} | train/PartA_00814:{1: 1} | train/PartA_00882:{1: 1} | train/PartA_01100:{1: 1} | test/PartA_01158:{1: 1} | train/PartA_01226:{1: 1} | train/PartA_01240:{1: 1} | valid/PartA_01379:{1: 1} | train/PartA_01427:{1: 1} | valid/PartA_01437:{1: 1}
+PartA_00314_jpg.rf.c948db1ecc64b4635d534f617f3c52b3.jpg,train/PartA_00314:{1: 70} | valid/PartA_01234:{1: 67}
+PartA_01851_jpg.rf.82613fd9d42b02503e40607beb2c8c21.jpg,train/PartA_01851:{1: 67} | train/PartA_00329:{1: 65}
+PartA_00332_jpg.rf.39b4ef9b164a7c1e6cae4bcc924c5214.jpg,train/PartA_00332:{1: 7} | train/PartA_01165:{1: 1}
+PartA_00930_jpg.rf.53653551a39fed09c5c86749cd376953.jpg,train/PartA_00930:{1: 9} | train/PartA_00338:{1: 8}
+PartA_01963_jpg.rf.59e32ead70fa3f1bff41a91e302aba33.jpg,train/PartA_01963:{1: 74} | train/PartA_00340:{1: 73}
+PartA_00352_jpg.rf.bdad9c134f4e0edc7d869440194ac53b.jpg,train/PartA_00352:{1: 13} | train/PartA_00751:{1: 12}
+PartA_00776_jpg.rf.af3bfe4d7cfdf6006e063f8785e0a3f2.jpg,train/PartA_00776:{1: 4} | train/PartA_01076:{1: 4} | train/PartA_00363:{1: 3} | valid/PartA_01877:{1: 2}
+PartA_00364_jpg.rf.02f1717a411827e41af566ae90f97864.jpg,train/PartA_00364:{1: 67} | train/PartA_01637:{1: 65}
+PartA_00534_jpg.rf.3f490a328490246ae12c32bcf5f51cd5.jpg,test/PartA_00534:{1: 13} | train/PartA_00366:{1: 1} | train/PartA_00379:{1: 1}
+PartA_00997_jpg.rf.97ee291983937fe2543849c1d3df5904.jpg,train/PartA_00997:{1: 11} | train/PartA_00376:{1: 7}
+PartA_00394_jpg.rf.442cfc5941d8da01a3c2c778ce7c4cfb.jpg,train/PartA_00394:{1: 83} | valid/PartA_00903:{1: 77}
+PartA_00410_jpg.rf.3df0c4ed80052ba3a0b94968d80e4a71.jpg,train/PartA_00410:{1: 7} | train/PartA_00756:{1: 7} | train/PartA_00411:{1: 6} | train/PartA_00455:{1: 6} | test/PartA_00657:{1: 6} | train/PartA_00717:{1: 6} | train/PartA_00551:{1: 5} | test/PartA_01199:{1: 5}
+PartA_00179_jpg.rf.5edfc1d29eca70063cd3787ac55d1504.jpg,valid/PartA_00179:{1: 7} | valid/PartA_00488:{1: 4} | train/PartA_00417:{1: 3}
+PartA_00424_jpg.rf.6265129c35e08452cf0989e88add91b5.jpg,train/PartA_00424:{1: 86} | valid/PartA_01745:{1: 80}
+PartA_00743_jpg.rf.a52e5901644cecb9307037a2e007b861.jpg,train/PartA_00743:{1: 9} | test/PartA_00609:{1: 5} | train/PartA_01616:{1: 5} | train/PartA_01553:{1: 4} | valid/PartA_00897:{1: 2} | train/PartA_00427:{1: 1} | train/PartA_00938:{1: 1} | train/PartA_01824:{1: 1}
+PartA_00432_jpg.rf.f155abc88147591ce8897a0bbf95a347.jpg,train/PartA_00432:{1: 81} | test/PartA_00871:{1: 72}
+PartA_00435_jpg.rf.3e82ff8748bee98d7e32106ec6aa6479.jpg,train/PartA_00435:{1: 85} | valid/PartA_01746:{1: 84}
+PartA_00452_jpg.rf.5b220478a3bd6dc736a228d74c009c97.jpg,train/PartA_00452:{1: 9} | valid/PartA_01471:{1: 8}
+PartA_00471_jpg.rf.dd86c2d656776c5fd784fc3c80a8ac68.jpg,train/PartA_00471:{1: 7} | train/PartA_00608:{1: 7} | test/PartA_00075:{1: 6} | train/PartA_00715:{1: 6} | train/PartA_01377:{1: 6} | train/PartA_01343:{1: 5}
+PartA_00430_jpg.rf.4159e2f168d2444731d780128626983e.jpg,valid/PartA_00430:{1: 54} | train/PartA_00476:{1: 51}
+PartA_00584_jpg.rf.c1b27702f7171b0462db62f5b213e6df.jpg,train/PartA_00584:{1: 11} | train/PartA_00490:{1: 9} | train/PartA_01590:{1: 6}
+PartA_00494_jpg.rf.ca98623c12821b8ced0ca457473a3efe.jpg,train/PartA_00494:{1: 69} | train/PartA_00692:{1: 66}
+PartA_00501_jpg.rf.814ff32656252702b5b6741ce27dd0aa.jpg,train/PartA_00501:{1: 71} | train/PartA_00943:{1: 70}
+PartA_00724_jpg.rf.a164b6df49f9e0c63bbcf546114eef4f.jpg,train/PartA_00724:{1: 10} | train/PartA_00518:{1: 9}
+PartA_00521_jpg.rf.90ade2b8b460bf74dc4c4f6251932e08.jpg,train/PartA_00521:{1: 4} | train/PartA_00539:{1: 3} | train/PartA_01080:{1: 3} | train/PartA_01167:{1: 3} | valid/PartA_01194:{1: 3} | train/PartA_01414:{1: 3} | train/PartA_00677:{1: 2}
+PartA_01347_jpg.rf.20f7b5217d7171bd6fb3d11cea18fe02.jpg,valid/PartA_01347:{1: 71} | train/PartA_01711:{1: 68} | train/PartA_00538:{1: 64} | train/PartA_00771:{1: 64}
+PartA_00555_jpg.rf.65cc372d94f4fbc3f2fd2ae637af40d7.jpg,train/PartA_00555:{1: 6} | train/PartA_01224:{1: 4}
+PartA_01267_jpg.rf.a393b55af7d05afc18c2f37786b7d9ef.jpg,train/PartA_01267:{1: 83} | train/PartA_00589:{1: 80}
+PartA_01713_jpg.rf.275b40f6abf0b95b0f38228d28b32d6f.jpg,train/PartA_01713:{1: 72} | train/PartA_00605:{1: 69}
+PartA_00954_jpg.rf.d0a22c97a7bce8261bf2819a6d1c280d.jpg,train/PartA_00954:{1: 6} | train/PartA_00633:{1: 5}
+PartA_01403_jpg.rf.02f628de9d6921190f26fc7089174920.jpg,train/PartA_01403:{1: 12} | train/PartA_00656:{1: 10} | valid/PartA_01000:{1: 7} | test/PartA_00011:{1: 6} | valid/PartA_00815:{1: 6} | train/PartA_00855:{1: 6} | train/PartA_00681:{1: 5}
+PartA_00671_jpg.rf.a12b551e983c43f3c973fa9970d58f7d.jpg,train/PartA_00671:{1: 28} | train/PartA_01572:{1: 22}
+PartA_01856_jpg.rf.5fc62e0ee66165d13a920a70379bbf40.jpg,train/PartA_01856:{1: 11} | train/PartA_00691:{1: 10}
+PartA_01958_jpg.rf.4fe0d740def8b8684bf5c94946b52451.jpg,train/PartA_01958:{1: 62} | train/PartA_00701:{1: 55}
+PartA_01311_jpg.rf.5828be239cd08452b11c9fe4cabee157.jpg,train/PartA_01311:{1: 4} | train/PartA_00731:{1: 2}
+PartA_00310_jpg.rf.cb58832597713307698fa01465ee8214.jpg,valid/PartA_00310:{1: 5} | train/PartA_00803:{1: 2}
+PartA_01597_jpg.rf.ef84e00b53b2a7a3e70a69771965c689.jpg,valid/PartA_01597:{1: 28} | train/PartA_00813:{1: 21}
+PartA_00847_jpg.rf.08c845160acbd14a7d4cc89e5332d6e0.jpg,train/PartA_00847:{1: 6} | valid/PartA_00802:{1: 5}
+PartA_01017_jpg.rf.121c13ef9d920608aa268b71a9adb1e6.jpg,train/PartA_01017:{1: 7} | train/PartA_00862:{1: 6}
+PartA_01965_jpg.rf.8c2be493e35ff3d68417a37254fc0e48.jpg,train/PartA_01965:{1: 80} | train/PartA_00877:{1: 70}
+PartA_01470_jpg.rf.c32cfcbb69031dbf30b0c1edd88c3d5a.jpg,train/PartA_01470:{1: 17} | train/PartA_00920:{1: 16}
+PartA_00949_jpg.rf.7708a337ef4bfc495274ba1c2b95c809.jpg,train/PartA_00949:{1: 7} | train/PartA_00931:{1: 2}
+PartA_01395_jpg.rf.a92f4f5d0b7e58af3d2b6fab3428cf39.jpg,train/PartA_01395:{1: 52} | train/PartA_00959:{1: 46}
+PartA_01690_jpg.rf.f8d8da25edc2247a19dd59cebff0f38b.jpg,train/PartA_01690:{1: 83} | train/PartA_00979:{1: 71}
+PartA_00980_jpg.rf.e04dd980a55dcc4b37685b70eec99146.jpg,train/PartA_00980:{1: 10} | train/PartA_01997:{1: 9} | train/PartA_01976:{1: 8}
+PartA_01390_jpg.rf.35cf8cab2f7827e7843fb3ef6efe6016.jpg,train/PartA_01390:{1: 2} | test/PartA_00670:{1: 1} | train/PartA_00990:{1: 1}
+PartA_01768_jpg.rf.c79f4b7d87e505bf016abd6c50281b7c.jpg,train/PartA_01768:{1: 79} | train/PartA_01026:{1: 72}
+PartA_01384_jpg.rf.74802169c202ca0f8a0fdb058a2bbc99.jpg,train/PartA_01384:{1: 73} | train/PartA_01031:{1: 60}
+PartA_01082_jpg.rf.4a568eef07d1e70dabf0e272783e0096.jpg,train/PartA_01082:{1: 2} | train/PartA_01181:{1: 2} | train/PartA_01247:{1: 2} | train/PartA_01050:{1: 1}
+PartA_01261_jpg.rf.064029c2a8cf101e62f062517874a415.jpg,test/PartA_01261:{1: 29} | train/PartA_01064:{1: 25}
+PartA_01269_jpg.rf.3c527acd8bcbfd5a9009cdb43c1bd7a9.jpg,valid/PartA_01269:{1: 63} | train/PartA_01068:{1: 61}
+PartA_01083_jpg.rf.393489052c0f7d62152b54ed8bda9291.jpg,train/PartA_01083:{1: 5} | train/PartA_01355:{1: 4}
+PartA_01654_jpg.rf.3db2ea88c139a0caa2cc6403b8696c70.jpg,train/PartA_01654:{1: 4} | train/PartA_01086:{1: 2} | train/PartA_01253:{1: 2}
+PartA_00033_jpg.rf.c94a9cf46d996c8b6f3f9fc0d80c360b.jpg,valid/PartA_00033:{1: 28} | train/PartA_01121:{1: 26}
+PartA_01378_jpg.rf.35b47cf9693e59d4be6ba344fafcdca4.jpg,train/PartA_01378:{1: 73} | train/PartA_01123:{1: 71}
+PartA_00884_jpg.rf.a0c6c7eb1e941828749b0953cf18de28.jpg,test/PartA_00884:{1: 4} | valid/PartA_01720:{1: 4} | valid/PartA_00133:{1: 3} | test/PartA_01361:{1: 3} | train/PartA_01211:{1: 2}
+PartA_01213_jpg.rf.45ac68262ef39d9c6b3bbcc297fff362.jpg,train/PartA_01213:{1: 8} | test/PartA_01838:{1: 3}
+PartA_01294_jpg.rf.1bf8beb71d52eb7e53eebc39cf6de47c.jpg,test/PartA_01294:{1: 73} | train/PartA_01231:{1: 66} | train/PartA_01683:{1: 64}
+PartA_01270_jpg.rf.af9d79ee351711ea2a6a5aa4036ec7e2.jpg,train/PartA_01270:{1: 71} | train/PartA_01732:{1: 71} | train/PartA_01818:{1: 70} | test/PartA_00869:{1: 67}
+PartA_01282_jpg.rf.e6298a02b0284681def65f851b1a6af0.jpg,train/PartA_01282:{1: 70} | train/PartA_01782:{1: 68}
+PartA_00156_jpg.rf.b292d33c70a6eded7683b18f7eacdb22.jpg,valid/PartA_00156:{1: 15} | train/PartA_01315:{1: 14}
+PartA_01327_jpg.rf.a5a2770d295dad97f89e67eb5125f996.jpg,train/PartA_01327:{1: 63} | train/PartA_01770:{1: 56}
+PartA_01368_jpg.rf.7a5a24105d299aaf55bd0c03b3f97d04.jpg,train/PartA_01368:{1: 80} | valid/PartA_01235:{1: 79} | test/PartA_00793:{1: 75}
+PartA_01433_jpg.rf.31fa94332779abc65662b1b54037a093.jpg,train/PartA_01433:{1: 80} | train/PartA_01389:{1: 7}
+PartA_00421_jpg.rf.1300930a20bab28cf8b60be5906bf5ae.jpg,valid/PartA_00421:{1: 3} | test/PartA_00042:{1: 1} | train/PartA_01424:{1: 1}
+PartA_01445_jpg.rf.23642e10873f458598f3fc2c6e74f4e9.jpg,train/PartA_01445:{1: 82} | valid/PartA_01923:{1: 81}
+PartA_01455_jpg.rf.fe1df69e0f01e6f8ce6ff26de48bbc3a.jpg,train/PartA_01455:{1: 15} | valid/PartA_01987:{1: 14}
+PartA_01693_jpg.rf.644698abdfd37bca9ee5a8f6e798646e.jpg,train/PartA_01693:{1: 5} | train/PartA_01467:{1: 1}
+PartA_01469_jpg.rf.b9b6eed793febd05b4b1a658a3687d46.jpg,train/PartA_01469:{1: 18} | valid/PartA_00170:{1: 16}
+PartA_00778_jpg.rf.1e97a2726d4799a96a5a036393ff67af.jpg,valid/PartA_00778:{1: 17} | train/PartA_01472:{1: 12}
+PartA_00867_jpg.rf.a041761a10f281297727aa3d075bc747.jpg,valid/PartA_00867:{1: 8} | train/PartA_01488:{1: 8} | valid/PartA_00439:{1: 7}
+PartA_01490_jpg.rf.cd6aa08570fbd6b1e44b6059a4d5440d.jpg,train/PartA_01490:{1: 2} | train/PartA_01517:{1: 1}
+PartA_01492_jpg.rf.5ade961e0df64c9234f8dae254d5508a.jpg,train/PartA_01492:{1: 48} | train/PartA_01607:{1: 37}
+PartA_01499_jpg.rf.d5838cc0aa34b1ec643b0992617294dd.jpg,train/PartA_01499:{1: 6} | valid/PartA_00972:{1: 3}
+PartA_00899_jpg.rf.8add05928637d6db1fb248c24af95ce8.jpg,test/PartA_00899:{1: 27} | train/PartA_01869:{1: 27} | train/PartA_01626:{1: 26}
+PartA_01635_jpg.rf.d92996ca003f017e34a1f301fd4bc165.jpg,train/PartA_01635:{1: 3} | valid/PartA_01907:{1: 2}
+PartA_01645_jpg.rf.5e3e9bd19bd3d90723569013618c5a84.jpg,train/PartA_01645:{1: 80} | test/PartA_01696:{1: 68}
+PartA_01780_jpg.rf.6bc68426ac02d81f94f5b6ce314ecf7c.jpg,train/PartA_01780:{1: 30} | valid/PartA_00918:{1: 29}
+PartA_01794_jpg.rf.2bf1d76174c5fd1f91662401b88ad85e.jpg,train/PartA_01794:{1: 79} | train/PartA_01803:{1: 76}
+PartA_01807_jpg.rf.15f647723fc7fa48de4d205a446fb79b.jpg,train/PartA_01807:{1: 9} | train/PartA_01848:{1: 4}
+PartA_00134_jpg.rf.2a7231512de99a2fb94b10227b6a5403.jpg,test/PartA_00134:{1: 30} | train/PartA_01823:{1: 29}
+PartA_01961_jpg.rf.f53f99388f448edbe9ab841edd68b3ae.jpg,train/PartA_01961:{1: 80} | valid/PartA_00078:{1: 77}
+PartB_01892_jpg.rf.c3ff2cbc3ca02fe875709e2d4da040e8.jpg,train/PartB_01892:{1: 16} | train/PartB_00008:{1: 15} | train/PartB_00324:{1: 15}
+PartB_00743_jpg.rf.932d6f86785b3a0d81e89998cc8a41da.jpg,test/PartB_00743:{1: 57} | train/PartB_00291:{1: 56}
+PartB_00130_jpg.rf.d335ce76e8ac3347795151db4aa6db4d.jpg,valid/PartB_00130:{1: 62} | train/PartB_00326:{1: 61}
+PartB_00434_jpg.rf.ca6507ae17bfe36ee6279a5189df75ed.jpg,train/PartB_00434:{1: 21} | valid/PartB_00987:{1: 19}
+PartB_00520_jpg.rf.0f120cb272651deabe61080e19816ba5.jpg,train/PartB_00520:{1: 13} | train/PartB_01956:{1: 12}
+PartB_01923_jpg.rf.2c08f950476846972d3a00b3901bf4a9.jpg,train/PartB_01923:{1: 12} | train/PartB_00912:{1: 11} | train/PartB_01910:{1: 11}
+PartB_01049_jpg.rf.29e95252599b86b1b00e44a4a8f330a5.jpg,train/PartB_01049:{1: 90} | train/PartB_01659:{1: 39}
+PartB_01305_jpg.rf.52e6e87a3210c4c3ad95dc9230d5f60d.jpg,train/PartB_01305:{1: 6} | valid/PartB_00378:{1: 5}
+PartB_01657_jpg.rf.6c85faf414d47ef1f6e75f54b7a721bf.jpg,train/PartB_01657:{1: 18} | train/PartB_01648:{1: 16}
+PartB_01952_jpg.rf.c8a938f46816130f0abe89327b7304bb.jpg,train/PartB_01952:{1: 37} | train/PartB_01891:{1: 35}
+PartB_00484_jpg.rf.2a9bc2eb636fb369ff6d79871d361aba.jpg,valid/PartB_00484:{1: 47} | train/PartB_02160:{1: 45}
+part2_000407_jpg.rf.a850c6e2741067ad6e420de5737f3d5b.jpg,train/part2_000407:{0: 3} | valid/part2_000353:{0: 2}
+part2_001011_jpg.rf.ad43e531522c976dbd0a12d541d52f33.jpg,"valid/part2_001011:{0: 1, 1: 1} | train/part2_002195:{0: 2}"
+001358_jpg.rf.4c87041f08a357bba497c18828ad487e.jpg,"test/001358:{0: 8, 1: 9} | valid/000113:{0: 8, 1: 7}"
+001352_jpg.rf.3ed8b1acd19e93ccaad8d0b6c6720f4f.jpg,valid/001352:{0: 10} | test/000942:{0: 9}
+PartA_00114_jpg.rf.ff11c4e35340d0b83790b2e1d09b7476.jpg,valid/PartA_00114:{1: 8} | test/PartA_01533:{1: 4}
+PartA_01349_jpg.rf.314633883526c94b5859a8439c62bfb3.jpg,test/PartA_01349:{1: 71} | valid/PartA_00533:{1: 62}
+PartA_00543_jpg.rf.4185055ce646db971410a66f43850920.jpg,valid/PartA_00543:{1: 12} | valid/PartA_00811:{1: 6}
+PartA_01166_jpg.rf.95706e2a76291ccc66a91d52da6a1a8f.jpg,test/PartA_01166:{1: 70} | valid/PartA_01251:{1: 68}
+PartA_01512_jpg.rf.219d3a9117bc20f030ff59cd73fb7d40.jpg,valid/PartA_01512:{1: 10} | test/PartA_00399:{1: 8}
+PartA_01132_jpg.rf.31dd54aca7c0abce8636a3f9aa1fb55d.jpg,test/PartA_01132:{1: 83} | valid/PartA_01799:{1: 81}
+PartA_01992_jpg.rf.2d4e2f860a3c5c3a93b4aed76d2b9064.jpg,valid/PartA_01992:{1: 78} | test/PartA_00558:{1: 75}

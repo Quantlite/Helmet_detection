@@ -1,0 +1,15 @@
+# Versions used for every number in this repository (Python 3.10, Ubuntu, NVIDIA driver 595)
+ultralytics==8.4.125
+torch==2.13.0
+torchvision==0.28.0
+numpy==2.2.6
+scipy==1.13.1
+matplotlib==3.10.9
+opencv-python==4.10.0.84
+pillow==12.3.0
+onnx==1.23.2
+onnxruntime==1.23.2
+onnxslim==0.1.99
+lap==0.5.14
+# Optional, about 4 GB, only for the TensorRT variants:
+#   pip install tensorrt-cu13==10.16.1.11 --extra-index-url https://pypi.nvidia.com

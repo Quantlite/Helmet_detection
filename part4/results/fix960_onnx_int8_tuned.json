@@ -1,0 +1,23 @@
+{
+  "model": "fix960",
+  "variant": "onnx_int8_tuned",
+  "file": "part4/models/fix960_onnx_int8_tuned.onnx",
+  "runs_on": "CPU",
+  "hardware": "12th Gen Intel(R) Core(TM) i5-12450HX, 4 threads",
+  "imgsz": 960,
+  "conf": 0.1,
+  "size_mb": 4.6626,
+  "lat_p50_ms": 42.564175500046986,
+  "lat_p90_ms": 49.96169230025771,
+  "e2e_p50_ms": 45.90184799963026,
+  "fps": 19.496489026240702,
+  "map50": 0.7838924477407949,
+  "map50_95": 0.554887867718074,
+  "nh_ap50": 0.6838877358550993,
+  "nh_ap50_95": 0.43699298512672485,
+  "nh_precision": 0.5421348314606742,
+  "nh_recall": 0.6917562724014337,
+  "tp": 193,
+  "fp": 163,
+  "fn": 86
+}

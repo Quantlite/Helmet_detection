@@ -1,0 +1,11 @@
+alert,video_time,frame,person,track_id,confidence,x1,y1,x2,y2,snapshot
+1,00:14.667,176,3,5,0.815,231,420,429,586,snapshots/alert_01_person3_00m14s667.jpg
+2,00:15.000,180,4,6,0.729,617,442,791,582,snapshots/alert_02_person4_00m15s000.jpg
+3,00:15.250,183,5,7,0.768,806,440,1000,599,snapshots/alert_03_person5_00m15s250.jpg
+4,00:19.667,236,6,10,0.65,1177,167,1224,221,snapshots/alert_04_person6_00m19s667.jpg
+5,00:30.250,363,7,17,0.563,526,216,606,315,snapshots/alert_05_person7_00m30s250.jpg
+6,00:35.500,426,8,34,0.66,757,308,813,369,snapshots/alert_06_person8_00m35s500.jpg
+7,00:36.167,434,9,35,0.708,864,269,904,332,snapshots/alert_07_person9_00m36s167.jpg
+8,00:53.250,639,10,40,0.6,725,289,776,347,snapshots/alert_08_person10_00m53s250.jpg
+9,00:56.000,672,12,42,0.817,765,279,860,402,snapshots/alert_09_person12_00m56s000.jpg
+10,00:56.500,678,11,41,0.812,554,226,660,357,snapshots/alert_10_person11_00m56s500.jpg

@@ -1,0 +1,49 @@
+{
+  "actions": {
+    "drop_box_duplicate": 5,
+    "drop_box_manual": 1,
+    "drop_box_tiny": 3,
+    "drop_image_manual": 1,
+    "drop_image_duplicate": 516
+  },
+  "near_dup_groups": 5507,
+  "largest_group": 936,
+  "splits": {
+    "train": {
+      "images": 4970,
+      "boxes": {
+        "helmet": 6045,
+        "no_helmet": 69751
+      },
+      "by_source": {
+        "site": 2215,
+        "scut_classroom_A": 1136,
+        "scut_web_B": 1619
+      }
+    },
+    "valid": {
+      "images": 1360,
+      "boxes": {
+        "helmet": 1725,
+        "no_helmet": 25208
+      },
+      "by_source": {
+        "site": 633,
+        "scut_classroom_A": 265,
+        "scut_web_B": 462
+      }
+    },
+    "test": {
+      "images": 695,
+      "boxes": {
+        "helmet": 1093,
+        "no_helmet": 10319
+      },
+      "by_source": {
+        "site": 316,
+        "scut_classroom_A": 148,
+        "scut_web_B": 231
+      }
+    }
+  }
+}

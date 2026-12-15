@@ -1,0 +1,31 @@
+rank,kind,image_id,file,x1,y1,x2,y2,head_px_at_640,conf,detail,heads_in_image,at_border,blur_var,auto_hint,type
+1,miss,000014,000014_jpg.rf.9f043fae700175caade9a4da63c21008.jpg,124.0,76.0,145.0,96.0,26.8,0.55,called helmet (0.55),2,False,1827.6,small head; bare head called helmet,Tiny or dark head
+2,miss,000249,000249_jpg.rf.8319dd13efed7eee80bccf41665dfe78.jpg,100.0,33.0,112.0,52.0,15.3,0.484,called helmet (0.48),26,False,594.6,tiny head; crowd; bare head called helmet,Tiny or dark head
+3,miss,000249,000249_jpg.rf.8319dd13efed7eee80bccf41665dfe78.jpg,473.0,26.0,491.0,52.0,22.0,0.0,not detected,26,False,574.3,small head; crowd,Tiny or dark head
+4,miss,000249,000249_jpg.rf.8319dd13efed7eee80bccf41665dfe78.jpg,191.0,11.0,198.0,22.0,8.9,0.0,not detected,26,False,695.7,tiny head; crowd,Tiny or dark head
+5,miss,000262,000262_jpg.rf.98f1e8e05396bbf7d29ba321efa67963.jpg,360.0,0.0,380.0,12.0,19.8,0.656,called helmet (0.66),9,True,6790.5,small head; cut off at image edge; bare head called helmet,Head cut off or hidden
+6,miss,000262,000262_jpg.rf.98f1e8e05396bbf7d29ba321efa67963.jpg,157.0,0.0,170.0,5.0,10.3,0.0,not detected,9,True,9566.6,tiny head; cut off at image edge,Head cut off or hidden
+7,miss,000262,000262_jpg.rf.98f1e8e05396bbf7d29ba321efa67963.jpg,258.0,156.0,279.0,175.0,25.6,0.243,called helmet (0.24),9,False,11248.5,small head; bare head called helmet,Cap or headwear called helmet
+8,miss,000262,000262_jpg.rf.98f1e8e05396bbf7d29ba321efa67963.jpg,316.0,285.0,337.0,306.0,26.9,0.0,not detected,9,False,11289.2,small head,Questionable bare-head label
+9,miss,000311,000311_jpg.rf.cc645218ebae8dd0508b2ed43088578e.jpg,84.0,4.0,104.0,25.0,29.1,0.617,called helmet (0.62),19,False,19769.2,small head; crowd; bare head called helmet,Cap or headwear called helmet
+10,miss,000323,000323_jpg.rf.e9cf67bc01a6c38094bb02f3427d495d.jpg,215.0,60.0,226.0,75.0,18.3,0.0,not detected,12,False,3338.2,small head; crowd,Head cut off or hidden
+11,miss,000323,000323_jpg.rf.e9cf67bc01a6c38094bb02f3427d495d.jpg,442.0,84.0,449.0,100.0,15.1,0.0,not detected,12,True,5051.4,tiny head; cut off at image edge; crowd,Head cut off or hidden
+12,miss,000335,000335_jpg.rf.f3a6e67724d27f94d31fe699d2946142.jpg,126.0,219.0,150.0,245.0,29.1,0.609,called helmet (0.61),4,False,2808.3,small head; bare head called helmet,Questionable bare-head label
+13,miss,000386,000386_jpg.rf.17290ae7b80566286fd35670e3b911e4.jpg,45.0,121.0,86.0,155.0,59.7,0.756,called helmet (0.76),12,False,573.2,crowd; bare head called helmet,Cap or headwear called helmet
+14,miss,000386,000386_jpg.rf.17290ae7b80566286fd35670e3b911e4.jpg,99.0,119.0,129.0,148.0,47.2,0.615,called helmet (0.61),12,False,975.5,crowd; bare head called helmet,Cap or headwear called helmet
+15,miss,000386,000386_jpg.rf.17290ae7b80566286fd35670e3b911e4.jpg,117.0,111.0,138.0,136.0,36.7,0.0,not detected,12,False,948.9,crowd,Questionable bare-head label
+16,false_alarm,000565,000565_jpg.rf.92802bd40ad1cc0e575ebcbb9c10f71a.jpg,446.5,193.7,527.6,304.5,45.5,0.811,partly on a helmet head,18,False,2727.7,crowd,Missing label (model was right)
+17,false_alarm,000055,000055_jpg.rf.3d6475acdc35d2ad83966784629c6307.jpg,1502.3,341.4,1998.0,921.6,105.2,0.78,on a helmet head,1,False,127.7,helmet called bare,Unusual helmet look
+18,false_alarm,001315,001315_jpg.rf.220160ec09c9e91fe1ddd624349c1451.jpg,62.2,74.9,344.6,393.2,234.3,0.755,on a helmet head,1,False,569.0,helmet called bare,Unusual helmet look
+19,false_alarm,part2_000008,part2_000008_jpg.rf.b2bf916b63ca9a70833e05aafd8f9a99.jpg,92.6,36.0,118.8,65.0,55.1,0.708,on a helmet head,8,False,6018.0,helmet called bare,Small or hidden or hazy helmet
+20,false_alarm,000296,000296_jpg.rf.38507a98e9df7a05900fbad051ffc4c1.jpg,1289.5,677.8,1686.5,1033.5,89.7,0.695,no labelled head here,3,False,782.7,background or missing label,Background object or clutter
+21,false_alarm,000529,000529_jpg.rf.d3974b3e416104819cab1897261ab4b9.jpg,355.3,218.5,388.2,258.9,31.1,0.694,on a helmet head,13,False,2596.4,small head; crowd; helmet called bare,Small or hidden or hazy helmet
+22,false_alarm,000956,000956_jpg.rf.2203e1e7e8bef68464d97bb7be4e6dda.jpg,150.3,100.9,170.2,122.4,36.8,0.693,on a helmet head,13,False,3953.7,crowd; helmet called bare,Unusual helmet look
+23,false_alarm,000569,000569_jpg.rf.72ac4cdd6f579fa578209ed4bd88506e.jpg,165.1,156.6,188.3,186.7,26.5,0.662,on a helmet head,2,False,567.0,small head; helmet called bare,Small or hidden or hazy helmet
+24,false_alarm,001059,001059_jpg.rf.9bd9f1d9e984e237778ae051b007e719.jpg,316.2,124.0,386.8,215.9,103.0,0.659,no labelled head here,10,False,1433.8,crowd; background or missing label,Background object or clutter
+25,false_alarm,part2_000258,part2_000258_jpg.rf.1d23ec9bab1659fa4f9e96a29f504961.jpg,305.0,239.4,426.1,333.2,136.4,0.649,no labelled head here,27,True,6431.6,cut off at image edge; crowd; background or missing label,Missing label (model was right)
+26,false_alarm,001059,001059_jpg.rf.9bd9f1d9e984e237778ae051b007e719.jpg,39.3,0.8,243.4,207.3,262.8,0.612,no labelled head here,10,True,5530.8,cut off at image edge; crowd; background or missing label,Background object or clutter
+27,false_alarm,000220,000220_jpg.rf.4bf204357e4a034566eda7b69ab296b1.jpg,396.4,124.1,425.9,171.1,33.1,0.597,partly on a helmet head,7,False,1278.7,,Missing label (model was right)
+28,false_alarm,part2_002161,part2_002161_jpg.rf.a89c52aa9e1bb4c700304025280cd89a.jpg,0.1,0.6,108.3,225.2,201.1,0.592,no labelled head here,3,True,8.8,cut off at image edge; blurry / low detail; background or missing label,Missing label (model was right)
+29,false_alarm,000095,000095_jpg.rf.ffeae6c1a4af08b4b605de7f03db56cd.jpg,170.2,119.4,295.2,242.6,99.3,0.586,on a helmet head,1,False,1165.7,helmet called bare,Unusual helmet look
+30,false_alarm,000220,000220_jpg.rf.4bf204357e4a034566eda7b69ab296b1.jpg,589.5,86.3,640.5,163.2,55.7,0.576,loose or duplicate box on a bare head,7,False,577.8,,Loose label box

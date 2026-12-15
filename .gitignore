@@ -1,0 +1,16 @@
+data/
+recs.json
+__pycache__/
+*.pyc
+*.engine
+!part4/models/fix960_trt_fp16.engine
+*.cache
+yolo11*.pt
+runs/*/weights/last.pt
+part4/val/
+part4/calib/calib.txt
+part4/calib/calib.yaml
+part5/source_clips/
+part4/models/base640_*
+part5/output_try/
+part5/output_cpu/
