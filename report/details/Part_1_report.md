@@ -4,13 +4,13 @@ Dataset: Safety Helmet Wearing Dataset (SHWD), Roboflow Universe re-export v2
 (`uyen-gjbfv/safety-helmet-wearing-dataset-ad1a8`, YOLOv8 format, Public Domain).
 It is based on the original SHWD on GitHub (`njvisionpower/Safety-Helmet-Wearing-Dataset`).
 
-Split used: the Roboflow split (train 5,280 / valid 1,505 / test 757 = 7,542 images) was audited as delivered.
-Because of the leakage found below, it was replaced by a new group-wise split (train 4,970 / valid 1,360 / test 695 = 7,025 images).
+Split used: I audited the Roboflow split (train 5,280 / valid 1,505 / test 757 = 7,542 images) as delivered.
+Because of the leakage I found (below), I replaced it with a new group-wise split (train 4,970 / valid 1,360 / test 695 = 7,025 images).
 
 Classes: `0 = hat`, `1 = person`. Despite its name, `person` labels a head without a helmet, not a whole person.
-Both were renamed to `helmet` / `no_helmet` (IDs unchanged).
+I renamed both to `helmet` / `no_helmet` (IDs unchanged).
 
-All numbers in this report come from the scripts in `scripts/` (see *Reproducing* at the end).
+All my numbers come from the scripts in `scripts/` (see *Reproducing* at the end).
 
 ---
 
@@ -41,7 +41,7 @@ The filename prefix shows which original collection each image came from:
 | `part2_` | SHWD web photos of construction sites | 1,607 | 3,743 | 307 |
 
 98.6% of all no_helmet boxes (109,776 / 111,281) come from classroom and crowd images that contain no helmets at all.
-Only 1,505 no_helmet heads appear in a work setting. This is the most important finding of the audit:
+Only 1,505 no_helmet heads appear in a work setting. This is the most important thing I found in the audit:
 the label is almost perfectly predicted by the *background*, so a detector can learn
 "classroom → no helmet, construction site → helmet" instead of looking at the head (a shortcut).
 
@@ -73,10 +73,10 @@ What the detector sees after the image is resized to a 640 px input:
 
 ---
 
-## 2. Label problems found (with image IDs)
+## 2. Label problems I found (with image IDs)
 
-Candidates were found automatically (IoU between boxes, box size and shape, perceptual-hash duplicates).
-Every example below was then checked by drawing its boxes and looking at the image.
+I found candidates automatically with scripts (IoU between boxes, box size and shape, perceptual-hash duplicates).
+Then I used an AI assistant (Claude Code) to check every example below, by drawing its boxes and looking at the image.
 Image IDs are the original SHWD IDs (the filename before `_jpg.rf.…`).
 
 | # | Type | Image ID(s) | What is wrong |
@@ -107,16 +107,16 @@ Image IDs are the original SHWD IDs (the filename before `_jpg.rf.…`).
 | helmet and no_helmet box on the same head (IoU > 0.5) | 0 |
 
 *Caveat:* two of the IoU > 0.7 pairs (`000019`, `000136`) were not inspected visually.
-Missing boxes in general were only found where two copies of a picture disagree; there was no full manual review for unlabelled heads.
+I only found missing boxes where two copies of a picture disagree; I did not do a full manual review for unlabelled heads.
 
 ---
 
 ## 3. What I fixed, what I left alone, and why
 
-Cleaning is done by `scripts/preprocess.py`. It writes a new dataset to `data/shwd_clean`,
+I clean the data with `scripts/preprocess.py`. It writes a new dataset to `data/shwd_clean`,
 never edits the original, and logs every change to `report/data_cleaning/changes.csv`.
 
-### Fixed
+### What I fixed
 
 | Fix | How | Why | Effect |
 |---|---|---|---|
@@ -129,12 +129,12 @@ never edits the original, and logs every change to `report/data_cleaning/changes
 | Re-split without leakage | near-duplicates (dHash Hamming ≤ 4) joined into groups with union-find. Whole groups assigned to one split, 70/20/10, stratified by source, fixed seed | the old split put the same scenes in train and test, which inflates mAP (#10) | 0 near-duplicate pairs across splits |
 | Separate site-only evaluation | `data_site.yaml` evaluates on construction-site images only (633 valid / 316 test) | classroom images flatter no_helmet results and do not resemble a factory gate | extra metric |
 
-Choosing the near-duplicate threshold: a first attempt with Hamming ≤ 10 merged a 215-image group of construction photos.
-Looking at sample pairs showed that distances 7–10 were *different* stock photos that only shared a white background,
+How I chose the near-duplicate threshold: my first attempt with Hamming ≤ 10 merged a 215-image group of construction photos.
+Sample pairs showed that distances 7–10 were *different* stock photos that only shared a white background,
 while ≤ 4 caught real crops and re-encodes (e.g. `part2_001119` vs `part2_001290`). The largest remaining group is
-936 frames from the same classroom cameras. It is kept whole and placed in train, so it cannot dominate an evaluation split.
+936 frames from the same classroom cameras. I kept it whole and put it in train, so it cannot dominate an evaluation split.
 
-Result: 7,542 → 7,025 images.
+My result: 7,542 → 7,025 images.
 
 | New split | Images | helmet | no_helmet | site / classroom A / web B images |
 |---|---|---|---|---|
@@ -142,16 +142,16 @@ Result: 7,542 → 7,025 images.
 | valid | 1,360 | 1,725 | 25,208 | 633 / 265 / 462 |
 | test | 695 | 1,093 | 10,319 | 316 / 148 / 231 |
 
-### Left alone
+### What I left alone
 
-| Issue | Why it was not fixed |
+| Issue | Why I did not fix it |
 |---|---|
-| Classroom/crowd shortcut (98.6% of no_helmet from SCUT-HEAD) | Removing those images would leave only ~1,500 no_helmet heads. It is measured instead (site-only evaluation) and is a candidate fix to test in Part 3 (down-weight or subsample classroom images). |
+| Classroom/crowd shortcut (98.6% of no_helmet from SCUT-HEAD) | Removing those images would leave only ~1,500 no_helmet heads. I measure it instead (site-only evaluation). Using fewer classroom images is a possible fix; I list it as a next experiment in Part 3. |
 | Inconsistent box style (#9) | Fixing it means relabelling ~114k boxes. It mainly hurts the stricter mAP@0.5:0.95 and matters less for a yes/no alarm. |
-| 117 oddly shaped boxes (#8) | Some are real heads cut off by the image edge. A person has to decide each one, so they are listed in `report/data_cleaning/flagged_aspect.csv` for review. |
+| 117 oddly shaped boxes (#8) | Some are real heads cut off by the image edge. A person has to decide each one, so I listed them in `report/data_cleaning/flagged_aspect.csv` for review. |
 | Missing boxes in general | Only detectable where duplicate copies disagree. A full search needs manual or model-assisted review (e.g. look at confident predictions with no matching label). |
 | Very large studio boxes (e.g. `000000`) | They are valid labels, just unlike the target camera (see section 4). |
-| 147 conflicting duplicate groups | Resolved automatically by the "most boxes" rule. Only `000580`/`000741` was resolved by hand. The rest are listed in `report/data_cleaning/conflicting_duplicates.csv`. |
+| 147 conflicting duplicate groups | My "most boxes" rule resolved them automatically. Only `000580`/`000741` needed a manual fix. I listed the rest in `report/data_cleaning/conflicting_duplicates.csv`. |
 
 ---
 
@@ -167,21 +167,21 @@ Result: 7,542 → 7,025 images.
 | Image quality | mostly sharp, well-lit photos, JPEG-compressed | video with motion blur, compression, backlight from the doorway, possibly IR at night |
 | People | largely Chinese construction sites and classrooms (many Chinese-language watermarks) | a manufacturing workforce near Hosur: different helmet colours, uniforms and headwear |
 
-### What that might do in the field
+### What I expect this to do in the field
 
 1. Missed people without helmets (the safety head's first demand). The model learned no_helmet mainly from classroom crowds,
    where the background and the tiny head size give the answer away. At the gate, an unprotected head appears in a factory
-   setting, at medium size, seen from above, which looks nothing like its training examples. No_helmet recall is likely to drop well below
-   the validation number, so the site-only metric is the honest estimate.
+   setting, at medium size, seen from above, which looks nothing like its training examples. I expect no_helmet recall to drop well below
+   the validation number, so I treat the site-only metric as the honest estimate.
 2. False alarms (the second demand). Caps, hoods, hair and hands on heads seen from above were never shown as "not a helmet"
    in a factory context. They can be scored either way, causing alarms on caps or, worse, caps accepted as helmets.
    Helmet-like hats are not covered at all.
-3. Thresholds don't transfer. Confidence scores tuned on this data will be mis-calibrated on top-down video, so the shipping
-   threshold should be set on footage from the actual camera.
-4. Single-frame errors. Motion blur and an arm crossing the head will cause flickering detections. Part 5's tracking and
-   multi-frame voting handles this, not the detector.
+3. Thresholds don't transfer. Confidence scores tuned on this data will be mis-calibrated on top-down video, so I would set the
+   shipping threshold on footage from the actual camera.
+4. Single-frame errors. Motion blur and an arm crossing the head will cause flickering detections. I handle this with
+   tracking and multi-frame voting in Part 5, not in the detector.
 
-What would close the gap: record and label even a few hundred frames from the real (or a similar) top-down camera.
+How I would close the gap: record and label even a few hundred frames from the real (or a similar) top-down camera.
 Add hard negatives (caps, hoods, hands on heads) as no_helmet examples from the same viewpoint. Use augmentation for blur, low light and scale.
 Choose the confidence threshold on that footage.
 

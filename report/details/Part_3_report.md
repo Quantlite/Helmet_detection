@@ -1,26 +1,26 @@
 # Part 3: Where the model fails
 
 Summary.
-- Where it fails: at the shipping threshold, the baseline (YOLO11n, 640 px) misses 94 of 279 bare heads on construction-site validation images. 70 of those 94 are never detected at all, and the rest are mistaken for helmets. It also raises 121 false alarms.
-- Why, from the 30 worst errors: I sorted them into 9 failure types. 11 are about head size or visibility, 8 are appearance confusions (caps and unusual helmets), 8 are mistakes in the labels rather than the model, and 3 are background objects.
-- The fix: training at 960 px instead of 640 px helped. Site bare-head AP50 rose from 0.673 to 0.711. The highest reachable recall rose from 0.703 to 0.735. At the same threshold, false alarms fell by 29–34% on validation and 29–33% on the untouched test set. Never-detected heads fell by 11% on validation. Test bare-head AP50 rose from 0.694 to 0.759.
+- Where it fails: at my shipping threshold, my baseline (YOLO11n, 640 px) misses 94 of 279 bare heads on construction-site validation images. 70 of those 94 are never detected at all, and the rest are mistaken for helmets. It also raises 121 false alarms.
+- Why, from the 30 worst errors: they fall into 9 failure types. 11 are about head size or visibility, 8 are appearance confusions (caps and unusual helmets), 8 are mistakes in the labels rather than the model, and 3 are background objects.
+- My fix: training at 960 px instead of 640 px helped. Site bare-head AP50 rose from 0.673 to 0.711. The highest reachable recall rose from 0.703 to 0.735. At the same threshold, false alarms fell by 29–34% on validation and 29–33% on the untouched test set. Never-detected heads fell by 11% on validation. Test bare-head AP50 rose from 0.694 to 0.759.
 - What it did not fix: the very smallest heads, caps mistaken for helmets, and label errors.
-- The cost: 2.25× more computation per image, which Part 4 has to weigh.
+- The cost: 2.25× more computation per image, which I weigh in Part 4.
 
 ---
 
-## 1. Method
+## 1. My method
 
 | Decision | Choice | Reason |
 |---|---|---|
 | Images | 633 construction-site validation images (`valid_site.txt`) | closest to a factory gate; classroom images are easy and hide the failures that matter (Part 2: no_helmet AP 0.905 on all images vs 0.673 on site images) |
-| Split | validation, not test | we change the model based on what we find, so test stays untouched |
+| Split | validation, not test | I change the model based on what I find, so test stays untouched |
 | Threshold | 0.18, the Part 2 shipping threshold | an error below the threshold never reaches the guard, so it is not a real error |
-| What is an error | miss: a bare-head label with no `no_helmet` prediction on it (IoU ≥ 0.5)<br>false alarm: a `no_helmet` prediction that matches no bare-head label | these are the safety head's two complaints. Mistakes on helmet heads never fire or block an alarm, so they are ignored |
+| What is an error | miss: a bare-head label with no `no_helmet` prediction on it (IoU ≥ 0.5)<br>false alarm: a `no_helmet` prediction that matches no bare-head label | these are the safety head's two complaints. Mistakes on helmet heads never fire or block an alarm, so I ignore them |
 | Matching | greedy, highest confidence first; each label matched once | same rule as mAP and as `pick_threshold.py`, so these counts equal Part 2's FN and FP |
 | "Worst" | false alarm: its confidence<br>miss: max(helmet confidence on the head, 1 − best no_helmet confidence on the head) | confidently wrong errors cannot be removed by moving the threshold |
 | Sample | 15 worst misses + 15 worst false alarms | both complaints are equally important. A plain top 30 would be mostly misses |
-| Failure types | assigned by looking at each zoomed tile, then grouping by cause | a script can measure size and blur, but only a person can see a cap or a missing label |
+| Failure types | I used an AI assistant (Claude Code) to look at each zoomed tile and group the errors by cause | a script can measure size and blur, but it cannot recognise a cap or a missing label |
 
 Scripts: `find_worst_errors.py` (find, rank, draw), `summarise_errors.py` (table and example images), `check_fix.py` (re-check the same 30 errors on a new model).
 
@@ -33,11 +33,11 @@ Scripts: `find_worst_errors.py` (find, rank, draw), `summarise_errors.py` (table
 | | | | loose or duplicate box on a bare head | 15 |
 | | | | partly on a helmet head | 11 |
 
-This corrects Part 2. The Part 2 confusion matrix was drawn at conf 0.001. It suggested bare heads were mostly being called "helmet". At the real threshold, 74% of misses are heads the model never finds. The model's main problem is detecting small heads, not telling helmets from bare heads.
+This corrects what I first wrote in Part 2. That confusion matrix was drawn at conf 0.001. It suggested bare heads were mostly being called "helmet". At the real threshold, 74% of misses are heads the model never finds. The model's main problem is detecting small heads, not telling helmets from bare heads.
 
 ## 3. The 30 worst errors by failure type
 
-| Failure type | Count | Misses | False alarms | Example 1 | Example 2 | What we saw | Fix idea |
+| Failure type | Count | Misses | False alarms | Example 1 | Example 2 | What the images show | My fix idea |
 |---|---|---|---|---|---|---|---|
 | Tiny or dark head | 4 | 4 | 0 | #1 `000014` | #2 `000249` | heads of 9–27 px at 640, dark or backlit | higher input resolution or tiled inference |
 | Head cut off or hidden | 4 | 4 | 0 | #5 `000262` | #6 `000262` | head at the image edge or behind a pole or another person | occlusion augmentation; at the gate, tracking sees the person in later frames |
@@ -63,24 +63,24 @@ Example images (the two examples side by side) are in `runs/baseline_y11n_640/pa
 
 Tile legend: labels are green (helmet) and red (bare head); predictions at or above the threshold are cyan (helmet) and magenta (bare head); the error is outlined in yellow. All 30 tiles are in `part3/errors/`, and all 30 on one page are in `part3/worst30_sheet.jpg`.
 
-What the types say:
+What I learned from the types:
 - Size and visibility (11 of 30), made up of tiny/dark heads, cut-off/hidden heads and small/hazy helmets. This is the largest group the model itself can improve, and it matches the finding that 70 of 94 misses are never detected.
 - Label errors (8 of 30, 27%), made up of missing, questionable and loose labels. The validation set marks the model wrong when it is right, so the true error rate is lower than the metrics show. This repeats the Part 1 finding that the labels are noisy.
-- Appearance confusion (8 of 30): caps and unusual helmets. Fixing these needs images we do not have.
+- Appearance confusion (8 of 30): caps and unusual helmets. Fixing these needs images I do not have.
 - Background (3 of 30): at the gate, tracking and a minimum head size will remove most of these without retraining (Part 5).
 - Motion blur, which the brief names as an example, did not appear among these 30. It may still matter for a real gate camera.
 
-## 4. The fix: train at 960 px
+## 4. My fix: train at 960 px
 
-Why this fix. It targets the largest model-side problem (small heads never detected), needs no new data, and is a single change that can be tested fairly.
+Why I chose this fix. It targets the largest model-side problem (small heads never detected), needs no new data, and is a single change that can be tested fairly.
 - At 640 px, a 40 px head in a 1920 px photo shrinks to about 13 px, which is under two cells on YOLO's finest grid (stride 8). At 960 px it is about 20 px.
-- Rejected candidates:
+- Other fixes I considered but did not choose:
   - Cap hard negatives and more varied helmets need new images.
   - Relabelling improves the score, not the model.
   - Tracking belongs in Part 5.
-  - Reducing classroom data targets the smaller "called helmet" group; it is kept as the next experiment.
+  - Reducing classroom data targets the smaller "called helmet" group; I kept it for a later experiment.
 
-A fair test: one change only.
+To keep the test fair, I changed only one thing.
 
 | Setting | Baseline | Fix |
 |---|---|---|
@@ -91,7 +91,7 @@ A fair test: one change only.
 
 Batch 4 does not spoil the comparison. Ultralytics accumulates gradients up to a nominal batch of 64 images in both runs, so the weight updates match. The only remaining difference is BatchNorm statistics, which are computed per small batch; this is a minor confound.
 
-Each model is judged at its own threshold, chosen by the same rule on site validation. Recall of 0.90 is not reachable for either model, so both use the best-F2 fallback: 0.18 for the baseline and 0.10 for the fix.
+I judge each model at its own threshold, chosen by the same rule on site validation. Recall of 0.90 is not reachable for either model, so both use the best-F2 fallback: 0.18 for the baseline and 0.10 for the fix.
 
 ## 5. Results
 
@@ -108,7 +108,7 @@ Each model is judged at its own threshold, chosen by the same rule on site valid
 
 ### Bare heads on site validation: same-threshold comparison
 
-Comparing each model only at its own threshold mixes two effects: the better model and the lower threshold. The fair comparison holds the threshold fixed:
+If I compare each model only at its own threshold, I mix two effects: the better model and the lower threshold. So for a fair comparison I hold the threshold fixed:
 
 | Threshold | Model | Found (TP) | False alarms (FP) | Missed (FN) | Precision | Recall |
 |---|---|---|---|---|---|---|
@@ -159,15 +159,15 @@ For reference, the baseline at its own shipping threshold (0.18) had 70 never-de
 | Loose label box | 0 / 1 | |
 | All | 10 / 30 (5 of 15 misses, 5 of 15 false alarms) | |
 
-How to read this:
+How I read this:
 - The lower threshold works for misses and against false alarms. Moving from 0.18 to 0.10 makes misses easier to fix and false alarms harder. Even so, 5 of 15 false alarms disappeared, which matches the large drop in false alarms in the same-threshold table.
 - The caps result is the clearest confirmation of the diagnosis. A resolution fix should not help an appearance confusion, and it did not: 0 of 4 fixed, and "called helmet" misses went only from 26 to 24 at the same threshold.
 - The tiny-head result only partly confirms it. The two 15–18 px hidden heads were found, but the three smallest and darkest heads (9–22 px in one dark image) were not. 1.5× more pixels is not enough for the extreme cases; tiled inference or a larger model is the next step for those.
-- These 30 were picked because the baseline failed on them, so any new model will "fix" some by chance (regression to the mean). The per-type pattern carries more weight than the total of 10.
+- I picked these 30 because the baseline failed on them, so any new model will "fix" some by chance (regression to the mean). So I trust the per-type pattern more than the total of 10.
 
 ### Test set (final check, used once)
 
-The test set was not used for any decision. The site test set has 316 images and 93 bare heads.
+I did not use the test set for any decision. The site test set has 316 images and 93 bare heads.
 
 | Site test | Baseline 640 | Fix 960 | Change |
 |---|---|---|---|
@@ -188,7 +188,7 @@ Test confirms validation.
 - Bare-head AP rises by +0.065 on test, more than the +0.038 on validation.
 - Comparing at each model's own threshold hides the gain: the fix appears to trade 3 more heads for 14 more false alarms. The fair comparison holds the threshold fixed, as above.
 
-## 6. Verdict
+## 6. My verdict
 
 The fix helped, but not in the way I expected.
 - I expected 960 to find many more small heads. It found some: 7 fewer never-detected heads at the same threshold, 9 more at the recall ceiling, and two small hidden heads among the worst 30.
@@ -196,23 +196,23 @@ The fix helped, but not in the way I expected.
 - The test set confirms it. At the same threshold, false alarms fall 29–33% on test, and bare-head AP rises from 0.694 to 0.759. Recall stays the same within ±2 heads.
 - What the threshold is now for: because the fix gives cleaner detections, its threshold can go lower for the same false-alarm budget. At 0.10 it catches 81% of bare heads on test, against 77% for the baseline at 0.18. That costs 14 more false alarms, which tracking in Part 5 is designed to absorb.
 - It did not fix caps mistaken for helmets (0 of 4), the very smallest dark heads, or label errors. Those need new data, tiling, and relabelling.
-- The price: 960 px means (960/640)² = 2.25× more pixels per image, and training took 2.3× longer. Part 4 must check that the 960 model still runs fast enough on the edge box. A gate camera only needs a few frames per second, because people walk through slowly.
-- Recommendation: carry the 960 model into Part 4 as the main candidate, with the 640 model as the fallback if speed is not met. Even at 960, recall of 0.90 per frame is not reachable. The gap must be closed per person by tracking across frames (Part 5), not by the detector alone.
+- The price: 960 px means (960/640)² = 2.25× more pixels per image, and training took 2.3× longer. In Part 4 I check that the 960 model still runs fast enough on the edge box. A gate camera only needs a few frames per second, because people walk through slowly.
+- My decision: I carry the 960 model into Part 4 as the main candidate, with the 640 model as the fallback if speed is not met. Even at 960, recall of 0.90 per frame is not reachable. I have to close the gap per person by tracking across frames (Part 5), not with the detector alone.
 
 ## 7. Limitations
 
-- One training run per setting, seed 0 only. A ±0.01 change in AP could be noise. The +0.038 AP and the 29–34% drop in false alarms are large enough to be convincing; smaller differences would need 2–3 seeds to confirm.
-- One person assigned the failure types. They are judgment calls, written up with images so others can check them. A second labeller, with agreement measured between the two, would make them stronger.
+- I did one training run per setting, seed 0 only. A ±0.01 change in AP could be noise. The +0.038 AP and the 29–34% drop in false alarms are large enough to be convincing; smaller differences would need 2–3 seeds to confirm.
+- The AI assistant assigned the failure types from the zoomed images. They are judgment calls, so I included the images for others to check. A person labelling them independently, with agreement measured between the two, would make them stronger.
 - 30 errors are enough to find causes, not to measure exact rates. The rates come from the full error counts.
 - `check_fix.py` checks by position. A false alarm counts as fixed if no box covers that spot at IoU ≥ 0.5, so a slightly moved wrong box would also count as fixed. The overall false-alarm counts are the safety net.
 - Validation labels are noisy (8 of 30 worst errors are label problems), so all metrics here are pessimistic.
 - No images come from the real gate camera. Construction-site images are the closest substitute.
 
-## 8. Next experiments, in order of expected value
+## 8. What I would try next, in order of expected value
 
 1. Collect and label 200–500 frames from the actual gate camera to use as the real validation set.
 2. Add caps, hats and hoods as labelled no_helmet hard negatives. This targets the "called helmet" misses (24 of them), which 960 left unchanged.
-3. Relabel the validation errors found here, then search for more: confident predictions with no label, and labels with no confident prediction.
+3. Relabel the validation errors I found here, then search for more: confident predictions with no label, and labels with no confident prediction.
 4. Less classroom data: tests whether the model learned "classroom scene = bare head".
 5. Tiled inference or YOLO11s for the smallest heads, if Part 4 shows there is speed to spare.
 

@@ -1,21 +1,21 @@
 # Part 5: Tracking and alerts
 
-Result on the 59-second test video (9 people without a helmet, 2 with one), using the recommended TensorRT FP16 model:
+My result on the 59-second test video (9 people without a helmet, 2 with one), using the TensorRT FP16 model I recommend:
 
 | | Alerts | Correct | False | People missed |
 |---|---|---|---|---|
 | First run | 10 | 9 | 1 (the same person twice) | 0 |
-| After fixing the cause | 9 | 9 | 0 | 0 |
+| After I fixed the cause | 9 | 9 | 0 | 0 |
 
-The fix was made after seeing this video, so the first line is the fairer estimate. The main weakness left: two of the nine people were shown as "helmet" for about 3 seconds before the alert came.
+I made the fix after seeing this video, so the first line is the fairer estimate. The main weakness left: two of the nine people were shown as "helmet" for about 3 seconds before the alert came.
 
 Watch `part5/output/annotated.mp4`. The log is `part5/output/alerts.csv`; the pictures are in `part5/output/snapshots/`.
 
 ---
 
-## 1. The test video
+## 1. My test video
 
-I found no single open video with helmeted and bare-headed people walking past one camera. So `part5/gate_demo.mp4` joins three real clips with hard cuts (12 FPS, 1280 × 720, nothing else edited):
+I found no single open video with helmeted and bare-headed people walking past one camera. So I joined three real clips with hard cuts into `part5/gate_demo.mp4` (12 FPS, 1280 × 720, nothing else edited):
 
 | Time | Clip | What it shows |
 |---|---|---|
@@ -25,13 +25,13 @@ I found no single open video with helmeted and bare-headed people walking past o
 
 Source: Intel's [sample-videos](https://github.com/intel-iot-devkit/sample-videos), licence CC BY 4.0.
 
-## 2. How an alert is decided
+## 2. How my system decides on an alert
 
 ```
 frame -> head detector -> ByteTrack (gives every head a number) -> alert rules -> alert
 ```
 
-The detector answers "is this head bare in this frame?". The guard needs "did this person walk in without a helmet?". Five rules connect the two (`scripts/part5/alert_logic.py`):
+The detector answers "is this head bare in this frame?". The guard needs "did this person walk in without a helmet?". I connect the two with five rules (`scripts/part5/alert_logic.py`):
 
 | Rule | Setting | Problem it solves |
 |---|---|---|
@@ -41,13 +41,13 @@ The detector answers "is this head bare in this frame?". The guard needs "did th
 | Cut-off and tiny heads do not vote | 3 px from the edge, under 16 px | half a head at the image edge was a common error in Part 3 |
 | One alert per person. If the tracker loses someone and gives them a new number, the new track takes over the old history | within 2 s, and within 1.5 head sizes of where the person should be by now | the same person alerting twice |
 
-Both classes are tracked as "a head", so a flicker between helmet and bare does not break the track. The numbers in the table were chosen from the reasoning above before the video was run, and were not tuned on it. One rule was changed afterwards (section 4).
+I track both classes as "a head", so a flicker between helmet and bare does not break the track. I chose the numbers in the table from the reasoning above before running the video, and did not tune them on it. I changed one rule afterwards (section 4).
 
-The detector runs at its shipping threshold, 0.10, but the tracker only starts a *new* person at confidence 0.30 or more. Weaker boxes can only continue a known person. This removes much of the background noise that a threshold of 0.10 lets in.
+I run the detector at its shipping threshold, 0.10, but the tracker only starts a *new* person at confidence 0.30 or more. Weaker boxes can only continue a known person. This removes much of the background noise that a threshold of 0.10 lets in.
 
-## 3. Alerts, checked by eye
+## 3. My alerts compared with the video
 
-Every alert of the final run was compared with the video.
+I used an AI assistant (Claude Code) to compare every alert of the final run with the video.
 
 | # | Time | Person | Correct? | Time from first sighting to alert |
 |---|---|---|---|---|
@@ -69,21 +69,21 @@ Every alert of the final run was compared with the video.
 | People without a helmet who got no alert | 0 of 9 |
 | People with a helmet who got an alert | 0 of 2 |
 
-Compared with simpler rules on the same detections:
+I also compared my rules with simpler ones on the same detections:
 
 | Rule | Alerts for 9 people |
 |---|---|
 | Alert on every frame that contains a bare head | 217 |
 | Alert once per tracker number | 13 (the person in the cap 3 times, two others twice) |
-| The rules above | 9 |
+| My rules above | 9 |
 
 ## 4. What caused the false alerts, and the near misses
 
 The one false alert (first run, 00:19.7) was a second alert for the same person, the one in dark clothes who had already alerted at 00:15.0.
 - What happened: the detector lost the dark head in front of a dark window for 0.8 s. The person kept walking, and the tracker gave them a new number.
 - The mistake in my rule: it looked for the lost person where they were *last seen*. By then they had moved more than two head sizes.
-- The fix: look where they *should be now*, from their walking speed. The distance limit stays the same. Log of the first run: `part5/first_run_before_fix/`.
-- A hidden second error: the old rule could also confuse a person following behind with the one who was lost, and then stay silent. That is worse than a double alert. Both cases are now unit tests; the old rule fails them and the new one passes.
+- My fix: look where they *should be now*, from their walking speed. The distance limit stays the same. Log of the first run: `part5/first_run_before_fix/`.
+- A hidden second error: the old rule could also confuse a person following behind with the one who was lost, and then stay silent. That is worse than a double alert. I added both cases as unit tests; the old rule fails them and the new one passes.
 - It was luck that other variants looked perfect. PyTorch and ONNX gave 9 correct alerts even with the old rule, because the tracker held on to that person for a few frames longer. The detections were almost identical.
 
 Near misses in the final run
@@ -97,16 +97,16 @@ Near misses in the final run
 
 `python3 tests/test_alert_logic.py`: 11 tests of the rules without a model, including single wrong frames, arm hiding, a helmet taken off (must alert), a changed tracker number, a person lost while walking, a person following behind, two people at once, and heads at the image edge. All pass.
 
-Nobody in the video covers their helmet, so the "arm over the helmet" case is tested only here, with made-up detections.
+Nobody in the video covers their helmet, so I could test the "arm over the helmet" case only here, with made-up detections.
 
 ## 6. Limits
 
 - The video is easy for false alarms. Only 2 people wear helmets, both clean and yellow. "0 false alerts" here does not mean the false-alarm rate is zero.
-- The same video was used to find and to confirm the fix. A new video is needed for a fair number.
+- I used the same video to find and to confirm the fix. I need a new video for a fair number.
 - No factory gate, no Indian shop floor, no night, no crowd. Two clips are offices and one is an empty hall.
 - "Enters" means "is seen". There is no gate line: anyone visible long enough is checked. A real system should count only people who cross a line in the inward direction.
-- Someone who leaves and returns after more than 2 seconds counts as a new person and can alert again. For a gate this is arguably right.
-- The alerts were checked once, by the AI assistant used in this project, from frames of the annotated video and the snapshots. A second check by a person is still needed.
+- Someone who leaves and returns after more than 2 seconds counts as a new person and can alert again. For a gate I think this is right.
+- The alerts were checked once, by the AI assistant I used in this project, from frames of the annotated video and the snapshots. A second check by a person is still needed.
 
 ## 7. Reproduce
 

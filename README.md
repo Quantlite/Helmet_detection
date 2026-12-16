@@ -1,6 +1,6 @@
 # Helmet check at a factory gate
 
-Detects people who walk in without a safety helmet and raises one alert per person.
+My project detects people who walk in without a safety helmet and raises one alert per person.
 
 - Short report: [REPORT.md](REPORT.md) (data audit, metrics, failure analysis, speed table, alerts, what is not finished)
 - Detailed reports: [report/details/](report/details/)
@@ -96,8 +96,8 @@ python3 scripts/part5/run_alerts.py --weights part4/models/fix960_trt_fp16.engin
 
 ## Credits and licences
 
-- Dataset: Safety Helmet Wearing Dataset, Roboflow Universe `uyen-gjbfv` v2 (listed there as Public Domain), based on [SHWD](https://github.com/njvisionpower/Safety-Helmet-Wearing-Dataset) and SCUT-HEAD. Not included here, except for example images in the reports.
-- Video clips: [intel-iot-devkit/sample-videos](https://github.com/intel-iot-devkit/sample-videos), CC BY 4.0. Cut, resized, joined, and annotated with boxes.
+- Dataset: Safety Helmet Wearing Dataset, Roboflow Universe `uyen-gjbfv` v2 (listed there as Public Domain), based on [SHWD](https://github.com/njvisionpower/Safety-Helmet-Wearing-Dataset) and SCUT-HEAD. I did not include it here, except for example images in the reports.
+- Video clips: [intel-iot-devkit/sample-videos](https://github.com/intel-iot-devkit/sample-videos), CC BY 4.0. I cut, resized and joined them, and annotated them with boxes.
 - Ultralytics YOLO11 is AGPL-3.0. Using it in a closed commercial product needs a paid Ultralytics licence or a different detector.
-- AI assistance: built with the help of an AI coding assistant (Claude Code).
+- AI assistance: I built this with the help of an AI coding assistant (Claude Code).
 # Helmet_detection

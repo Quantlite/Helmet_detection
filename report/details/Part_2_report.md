@@ -1,10 +1,10 @@
 # Part 2 — Baseline Detector
 
-Summary. A COCO-pretrained YOLO11n trained for 40 epochs on the cleaned, leak-free split reaches
+Summary. I trained a COCO-pretrained YOLO11n for 40 epochs on my cleaned, leak-free split. It reaches
 mAP@0.5 = 0.885 / mAP@0.5:0.95 = 0.548 on validation. On construction-site images only, which are closest to a factory gate,
-no_helmet mAP@0.5 falls from 0.905 to 0.673. This measures the classroom shortcut found in Part 1.
-At the chosen shipping threshold, conf = 0.18, the model catches 66% of bare heads with 61% precision per frame.
-That is not good enough for a single-frame product, and the gap is addressed by tracking (Part 5) and the error analysis (Part 3).
+no_helmet mAP@0.5 falls from 0.905 to 0.673. This measures the classroom shortcut I found in Part 1.
+At the threshold I chose to ship, conf = 0.18, the model catches 66% of bare heads with 61% precision per frame.
+That is not good enough for a single-frame product, so I work on the gap with the error analysis (Part 3) and tracking (Part 5).
 
 ---
 
@@ -13,23 +13,23 @@ That is not good enough for a single-frame product, and the gap is addressed by 
 | Item | Value |
 |---|---|
 | Model | YOLO11n (Ultralytics 8.4.125), COCO-pretrained, 2.58 M parameters, 6.4 GFLOPs |
-| Why this model | Smallest current YOLO. Part 4 must run on an edge box, so the baseline starts small. |
+| Why this model | Smallest model in the YOLO11 family. Part 4 must run on an edge box, so I started small. |
 | Classes | `0 helmet`, `1 no_helmet` (head with / without a hard hat) |
 | Data | Cleaned split from Part 1 (`data/shwd_clean/data.yaml`): train 4,970 / valid 1,360 / test 695 images |
 | Image size | 640 |
 | Epochs | 40 (early-stopping patience 10, never triggered) |
-| Batch / workers | 8 / 4 (batch 16 did not fit comfortably on the 6 GB GPU) |
+| Batch / workers | 8 / 4 (batch 16 did not fit comfortably on my 6 GB GPU) |
 | Augmentation | Ultralytics defaults (mosaic, HSV colour jitter, scale/translate, horizontal flip); mosaic switched off for the last 10 epochs |
 | Reproducibility | `seed=0`, `deterministic=True` |
 | Hardware | NVIDIA RTX 4050 Laptop GPU (6 GB), PyTorch 2.13 + CUDA 13 |
 | Training time | 2,016 s (about 34 min) |
 
-### Two evaluation sets
+### My two evaluation sets
 
 | Set | Config | What it contains | Why |
 |---|---|---|---|
 | full | `data.yaml` | every image in the split | the standard number |
-| site | `data_site.yaml` | construction-site images only (valid 633, test 316) | classroom/crowd images hold 98.6% of no_helmet boxes and look nothing like a factory gate; this is the honest estimate for the product |
+| site | `data_site.yaml` | construction-site images only (valid 633, test 316) | classroom/crowd images hold 98.6% of no_helmet boxes and look nothing like a factory gate; I use this as the honest estimate for the product |
 
 Every helmet in the dataset is in a site image. So site no_helmet results rest on only 279 bare heads (valid) and 93 (test).
 These numbers are noisy: on test, one head is about 1% of recall.
@@ -42,7 +42,7 @@ These numbers are noisy: on test, one head is about 1% of recall.
 
 - Train and validation losses (box, class, DFL) fall steadily together for all 40 epochs, so there is no sign of overfitting.
 - Validation mAP@0.5 rose from 0.761 (epoch 1) to 0.885 (epoch 40) and was still rising at the end.
-  The model is slightly under-trained, and more epochs would likely add a little. That was not done, because the brief asks for short training.
+  The model is slightly under-trained, and more epochs would likely add a little. I did not do that, because the brief asks for short training.
 
 ---
 
@@ -59,7 +59,7 @@ mAP is computed at `conf=0.001`, IoU-NMS 0.7. mAP integrates over all confidence
 | site | helmet | 0.866 | 0.658 | 0.907 | 0.654 |
 | site | no_helmet | 0.673 | 0.425 | 0.694 | 0.432 |
 
-### What the table says
+### What I read from the table
 
 1. The classroom shortcut is real and large. no_helmet mAP@0.5 is 0.905 on the full set and 0.673 on site images (test: 0.903 → 0.694).
    The model finds bare heads in classrooms easily, but much less well in a work setting, which is the setting that matters.
@@ -71,17 +71,17 @@ mAP is computed at `conf=0.001`, IoU-NMS 0.7. mAP integrates over all confidence
 
 ---
 
-## 4. The threshold we would ship
+## 4. The threshold I would ship
 
-### How it was chosen
+### How I chose it
 
-The safety head's first demand is "don't miss people", so the threshold is chosen for no_helmet recall first, not for mAP or F1.
+The safety head's first demand is "don't miss people", so I chose the threshold for no_helmet recall first, not for mAP or F1.
 
-- Data: construction-site validation images only (633 images, 279 bare heads). The test set is not used for choosing.
-- Matching (written by hand in `pick_threshold.py` so every number can be traced):
+- Data: construction-site validation images only (633 images, 279 bare heads). I did not use the test set for choosing.
+- Matching (done directly in `pick_threshold.py`, so every number can be traced):
   run the model once at conf 0.01. In each image, sort no_helmet predictions by confidence. Each prediction claims the unmatched
   true bare head it overlaps most, if IoU ≥ 0.5 (true positive), otherwise it is a false positive. A bare head predicted as *helmet* counts as missed.
-- Rule: take the highest threshold whose no_helmet recall is ≥ 0.90 (the strictest threshold that still meets the recall target,
+- My rule: take the highest threshold whose no_helmet recall is ≥ 0.90 (the strictest threshold that still meets the recall target,
   so it has the fewest false alarms). Fallback: if no threshold reaches 0.90, take the threshold with the best F2 score,
   which weights recall twice as heavily as precision.
 
@@ -103,7 +103,7 @@ The safety head's first demand is "don't miss people", so the threshold is chose
 
 ### Result
 
-| | Site validation (chosen here) | Site test (confirmation, run once) |
+| | Site validation (I chose it here) | Site test (confirmation, run once) |
 |---|---|---|
 | Threshold | 0.18 | 0.18 |
 | Bare heads | 279 | 93 |
@@ -114,21 +114,21 @@ The safety head's first demand is "don't miss people", so the threshold is chose
 Test confirms the operating point is reasonable, but the numbers move.
 - On test, recall is higher (0.774 vs 0.663) and precision is lower (0.522 vs 0.605).
 - The site test set has only 93 bare heads, so one head is 1.1 points of recall. Swings of this size are expected from a set this small. The standard error of recall at about 0.75 is √(0.75 × 0.25 / 93) ≈ 0.045.
-- Takeaway: treat any single-split number as ±5 points. The threshold must be re-checked on real gate footage before shipping.
+- My takeaway: I treat any single-split number as ±5 points, and I would re-check the threshold on real gate footage before shipping.
 
 Recall never reaches 0.90. Even at conf 0.05 the best is 0.703, so about 30% of bare heads on site images are never predicted as no_helmet at any
-threshold. The fallback F2 rule therefore set the threshold at 0.18. Below it, recall barely improves (0.663 → 0.703) while false alarms nearly triple (121 → 352).
+threshold. So my fallback F2 rule set the threshold at 0.18. Below it, recall barely improves (0.663 → 0.703) while false alarms nearly triple (121 → 352).
 Above it, recall drops quickly.
 
 In plain words: in a single frame, the model catches about 2 of every 3 people without a helmet, and about 4 in 10 of its no_helmet alarms are wrong.
 
-### Why this is still a sensible operating point for the product
+### Why I think this is still a sensible threshold for the product
 
 - A person walking through the door appears in many frames. Per-person recall over a track is higher than per-frame recall,
   because the model gets several chances.
 - Requiring the no_helmet decision to hold for several frames (Part 5) removes most one-off false alarms. Precision can be recovered
-  downstream, but a bare head that is never detected cannot be recovered. That is why the threshold is set low.
-- The threshold should be re-tuned on footage from the real ceiling camera (Part 1, section 4). It was set on web photos from a very different viewpoint.
+  downstream, but a bare head that is never detected cannot be recovered. That is why I set the threshold low.
+- I would re-tune the threshold on footage from the real ceiling camera (Part 1, section 4). I set it on web photos from a very different viewpoint.
 
 ---
 
@@ -138,11 +138,11 @@ In plain words: in a single frame, the model catches about 2 of every 3 people w
 
 On site validation, true bare heads (279) split into 166 predicted no_helmet, 96 predicted helmet and 17 missed entirely.
 
-*Caveat:* this matrix is produced at `conf=0.001` (the mAP setting), where thousands of weak boxes inflate every off-diagonal cell, so the exact counts
-should not be quoted. At this setting bare heads look mostly *confused with helmets*.
+*Caveat:* this matrix is produced at `conf=0.001` (the mAP setting), where thousands of weak boxes inflate every off-diagonal cell, so I do not
+rely on the exact counts. At this setting bare heads look mostly *confused with helmets*.
 
-Correction from Part 3: at the real shipping threshold (0.18) this does not hold. Of 94 missed bare heads, 70 are not detected at all and only 24 are called
-helmet. Error analysis has to be done at the threshold that ships.
+My correction after Part 3: at the real shipping threshold (0.18) this does not hold. Of 94 missed bare heads, 70 are not detected at all and only 24 are called
+helmet. I learned that error analysis has to be done at the threshold that ships.
 
 ---
 
@@ -151,8 +151,8 @@ helmet. Error analysis has to be done at the threshold that ships.
 - Small site sample: 279 / 93 bare heads, so site no_helmet numbers have wide error bars.
 - Domain gap: every number here is on web photos. Performance on a top-down gate camera is unknown and probably lower (Part 1, section 4).
 - Under-trained: mAP was still improving at epoch 40.
-- Single-frame metrics: per-person alert accuracy is measured in Part 5.
-- Speed printed during validation (about 2.6 ms/image on the GPU, batched) is only indicative. Proper batch-1 latency is measured in Part 4.
+- Single-frame metrics: I measure per-person alert accuracy in Part 5.
+- Speed printed during validation (about 2.6 ms/image on the GPU, batched) is only indicative. I measure proper batch-1 latency in Part 4.
 
 ---
 

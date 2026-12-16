@@ -1,12 +1,12 @@
 # Part 4: Making it fast enough for the gate
 
-Recommendation (two sentences). Ship the 960 px model as TensorRT FP16 if the edge box has an NVIDIA GPU: it keeps the full FP32 accuracy (bare-head AP50 0.709) and runs at about 125 FPS on the laptop GPU used here, while INT8 is hardly faster (126 FPS) and loses 0.022 AP50. If the box has only a CPU, ship the same model as ONNX FP32 (13 FPS on 4 threads, no accuracy lost), and use the tuned INT8 file (19.5 FPS, AP50 −0.025, 29 more false alarms) only if that box cannot reach 10 FPS.
+My recommendation (two sentences). I would ship the 960 px model as TensorRT FP16 if the edge box has an NVIDIA GPU: it keeps the full FP32 accuracy (bare-head AP50 0.709) and runs at about 125 FPS on my laptop GPU, while INT8 is hardly faster (126 FPS) and loses 0.022 AP50. If the box has only a CPU, I would ship the same model as ONNX FP32 (13 FPS on 4 threads, no accuracy lost), and use the tuned INT8 file (19.5 FPS, AP50 −0.025, 29 more false alarms) only if that box cannot reach 10 FPS.
 
 ---
 
 ## 1. How fast is fast enough?
 
-A person walking through a gate is in view for about 2–3 seconds. The alert logic (Part 5) needs about half a second of clear sightings. At 10 frames per second there are 20–30 looks at each person, so 10 FPS for the whole pipeline is the target. This is my own target; the brief does not give one. Above it, extra speed has no value for one camera, but lost accuracy does cost something. That is why the fastest variant is not automatically the best one.
+A person walking through a gate is in view for about 2–3 seconds. The alert logic (Part 5) needs about half a second of clear sightings. At 10 frames per second there are 20–30 looks at each person, so my target is 10 FPS for the whole pipeline. This is my own choice; the brief does not give one. Above it, extra speed has no value for one camera, but lost accuracy does cost something. That is why I did not simply pick the fastest variant.
 
 ## 2. Speed table
 
@@ -39,32 +39,32 @@ How to read the columns
 - Latency p50 / p90: model only, batch 1, 20 warm-up runs, then 200 timed runs on one image. p50 is the median; 9 of 10 runs are faster than p90.
 - End-to-end: pre-processing + model + NMS for one image.
 - Throughput: 633 site validation images one after another (read the JPEG, resize, model, NMS).
-- Speed-up / dAP: compared with the same model in PyTorch FP32 on the same device type / with FP32 accuracy.
+- dAP: change in bare-head AP50 compared with FP32.
 - P / R: bare-head precision and recall at the model's own shipping threshold.
 
-What was kept equal
+What I kept equal
 - Every variant gets the same square input. This is why the 960 model shows AP50 0.709 here and 0.711 in Part 3, where images were padded less.
-- CPU rows are capped at 4 threads, to imitate a small box instead of a 12-thread laptop.
-- All GPU rows were measured in one session, and all CPU rows with the same settings, in the laptop's performance power mode. A first round ran in power-saver mode, gave CPU times more than 3× slower (108 ms instead of 30 ms for one variant), and was thrown away.
+- I capped the CPU rows at 4 threads, to imitate a small box instead of my 12-thread laptop.
+- I measured all GPU rows in one session, and all CPU rows with the same settings, in my laptop's performance power mode. My first round ran in power-saver mode and gave CPU times more than 3× slower (108 ms instead of 30 ms for one variant), so I threw it away.
 
-What the table says
+What I read from the table
 1. FP16 is free. Accuracy is the same to three decimals. In TensorRT it halves the model time at 960 px (3.2 → 1.6 ms). In PyTorch it helps less (4.3 → 3.4 ms), and at 640 px not at all.
 2. ONNX Runtime is a free gain on the CPU: 1.4× faster than PyTorch with identical results.
 3. The standard INT8 export is worse in every way except size: slower than FP32 ONNX *and* less accurate (section 4).
-4. The 960 px model costs about 2.2× the CPU time of the 640 px one and still reaches the target, so the accuracy gained in Part 3 can be kept. On the GPU, both are far above the target.
+4. The 960 px model costs about 2.2× the CPU time of the 640 px one and still reaches my target, so I can keep the accuracy gained in Part 3. On the GPU, both are far above the target.
 5. With TensorRT the model is no longer the slow part. It takes 1.6 ms of about 8 ms per image; reading and resizing the picture take most of the rest.
 6. The `.pt` file is 5.5 MB because Ultralytics stores weights in 16 bits. The FP32 ONNX file holds the same weights in 32 bits.
 
-## 3. How the calibration images were chosen
+## 3. How I chose the calibration images
 
 INT8 stores numbers as whole numbers from 0 to 255. To convert, the tool must know the usual range of values inside each layer. It learns that by running some example images; this is calibration.
 
-- 400 images, all from the training set. Validation and test images must not be used, because they would leak into the accuracy numbers.
+- I used 400 images, all from the training set. I did not use validation or test images, because they would leak into the accuracy numbers.
 - 280 construction-site + 60 classroom + 60 web-crowd images, picked at random with a fixed seed. The site share (70%) is larger than in the training set (45%), because site images are closest to the gate.
 - Same letterbox resize as in real use.
 - All INT8 variants (ONNX standard, ONNX tuned, TensorRT) use the same 400 images. Script: `scripts/part4/make_calib_set.py`; the list is in `part4/calib/calib_images.txt`.
 
-At the real gate: calibrate on a few hundred frames from that camera, covering day, night and backlight.
+At the real gate I would calibrate on a few hundred frames from that camera, covering day, night and backlight.
 
 ## 4. INT8 on the CPU: what was lost, and why the first version was slow
 
@@ -78,7 +78,7 @@ For the 640 px model the loss is −0.029 (standard) and −0.017 (tuned). Tenso
 
 Why the standard INT8 file was slower than FP32. INT8 is supposed to be faster, so I opened the graph. Only the convolution layers were converted. The activation function after nearly every convolution stayed in floating point, so the data is converted to INT8 and back around every layer: 523 conversion steps in one network. They cost more than the integer maths saves.
 
-What the tuned version changes (`scripts/part4/quantize_tuned.py`)
+What my tuned version changes (`scripts/part4/quantize_tuned.py`)
 - The whole backbone and neck run in INT8, activations included, so the data stays in INT8 from layer to layer.
 - The detection head stays in float. It mixes box coordinates and class scores, which have very different ranges and lose the most from rounding.
 - One scale per convolution channel instead of one per layer.
@@ -86,11 +86,11 @@ What the tuned version changes (`scripts/part4/quantize_tuned.py`)
 
 It is 2.4× faster than the standard INT8 file and 1.6× faster than FP32, and loses less accuracy. I made this recipe from the diagnosis and ran it once; I did not search through many settings on the validation set.
 
-Why it is still not the first choice. The FP32 file already meets 10 FPS, and INT8 adds 29 false alarms per 633 images and misses 5 more heads. On the Part 5 demo video the CPU variants all raise the same 9 correct alerts, but that video is too easy to prove they are equal.
+Why it is still not my first choice. The FP32 file already meets 10 FPS, and INT8 adds 29 false alarms per 633 images and misses 5 more heads. On the Part 5 demo video the CPU variants all raise the same 9 correct alerts, but that video is too easy to prove they are equal.
 
 ## 5. Full pipeline on the demo video
 
-Detector + tracker + alert logic, 1280 × 720 input, while the output video is being encoded on the same machine:
+I ran detector + tracker + alert logic on 1280 × 720 input, while the output video is being encoded on the same machine:
 
 | Model file | Device | ms per frame (median) | Frames per second |
 |---|---|---|---|
@@ -103,7 +103,7 @@ All of these raise the 9 correct alerts. The TensorRT INT8 file raises only 8.
 
 ## 6. TensorRT
 
-TensorRT is NVIDIA's engine: it rewrites the network for one exact GPU. Version 10.16 was used, because version 11 removed the built-in INT8 calibration.
+TensorRT is NVIDIA's engine: it rewrites the network for one exact GPU. I used version 10.16, because version 11 removed the built-in INT8 calibration.
 
 | 960 px model, RTX 4050 | Latency p50 | Bare-head AP50 | Found | False alarms | Missed | Alerts on the demo video (9 is right) |
 |---|---|---|---|---|---|---|
@@ -115,14 +115,14 @@ TensorRT is NVIDIA's engine: it rewrites the network for one exact GPU. Version 
 
 - FP16 halves the time of FP32 for free.
 - INT8 saves only another 0.1 ms and pays for it: 9 more missed heads, 36 more false detections. On the demo video it read the flat cap as a helmet and missed that person completely.
-- An engine file only works on the same kind of GPU and TensorRT version. On a Jetson, build it there with the same export command. `part4/models/fix960_trt_fp16.engine` is included for an RTX 4050 with TensorRT 10.16; the other engines are not in the repository.
+- An engine file only works on the same kind of GPU and TensorRT version. On a Jetson, build it there with the same export command. I included `part4/models/fix960_trt_fp16.engine` for an RTX 4050 with TensorRT 10.16, and left the other engines out of the repository.
 
-## 7. Limits of these numbers
+## 7. Limits of my numbers
 
-- They come from a laptop (i5-12450HX, RTX 4050), not from an edge box. Capping threads imitates fewer cores, not slower ones. A small fanless PC will be slower; FP32 at 960 px has only about 30% of headroom over the 10 FPS target, so it must be measured again on the real box.
+- They come from my laptop (i5-12450HX, RTX 4050), not from an edge box. Capping threads imitates fewer cores, not slower ones. A small fanless PC will be slower; FP32 at 960 px has only about 30% of headroom over my 10 FPS target, so I would measure it again on the real box.
 - INT8 results depend on the CPU. The tuned recipe relies on x86 VNNI instructions. An ARM board may rank the variants differently.
-- Accuracy is on the site validation set, not the test set. The INT8 files were not checked on test.
-- One camera stream, batch 1. Several cameras on one box were not measured.
+- Accuracy is on the site validation set, not the test set. I did not check the INT8 files on test.
+- One camera stream, batch 1. I did not measure several cameras on one box.
 
 ## 8. Reproduce
 
